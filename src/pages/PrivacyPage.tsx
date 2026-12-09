@@ -1,4 +1,4 @@
-import { CompanyDetails, LegalPage, LegalSection, Placeholder } from '@/components/LegalPage'
+import { CompanyDetails, LegalPage, LegalSection } from '@/components/LegalPage'
 import { Seo } from '@/components/Seo'
 
 // Section 04 is a factual claim about the build. Recheck it if forms, cookies,
@@ -20,11 +20,11 @@ export function PrivacyPage() {
           <CompanyDetails>
             <dt className="font-medium text-navy-500">Information Officer</dt>
             <dd>
-              <Placeholder>Information Officer name</Placeholder>
+              Matthew Koeberg
             </dd>
             <dt className="font-medium text-navy-500">Information Officer email</dt>
             <dd>
-              <Placeholder>Information Officer email</Placeholder>
+              <a href="mailto:matthew@novatekllc.co.za">matthew@novatekllc.co.za</a>
             </dd>
           </CompanyDetails>
         </LegalSection>
@@ -96,8 +96,8 @@ export function PrivacyPage() {
               handles the technical information described above.
             </li>
             <li>
-              <strong className="font-medium text-navy-500">Zoho</strong> provides our email, so it
-              holds the messages you send us.
+              <strong className="font-medium text-navy-500">Google</strong> provides our email
+              (Google Workspace), so it holds the messages you send us.
             </li>
             <li>
               Professional advisers or authorities, if we need to share information with them or the
@@ -108,25 +108,26 @@ export function PrivacyPage() {
 
         <LegalSection num="07" title="Information leaving South Africa">
           <p>
-            Vercel is a United States company, and Zoho operates data centres in several countries,
+            Vercel and Google are United States companies that run data centres in several countries,
             so this information may be processed outside South Africa.
           </p>
           <p>
-            Countries involved: <Placeholder>Vercel and Zoho data regions</Placeholder>
+            Countries involved: the United States and the other countries where Vercel and Google run their services.
           </p>
           <p>
-            Basis for the transfer under POPIA section 72:{' '}
-            <Placeholder>section 72 transfer basis</Placeholder>
+            Basis for the transfer under POPIA section 72: Vercel and Google are bound by data
+            processing terms with us that require them to protect your information to a standard
+            comparable to POPIA (section 72(1)(a)).
           </p>
         </LegalSection>
 
         <LegalSection num="08" title="How long we keep it">
           <ul>
             <li>
-              Enquiries that do not lead to work: <Placeholder>enquiry retention period</Placeholder>
+              Enquiries that do not lead to work: 12 months from our last contact with you.
             </li>
             <li>
-              Hosting logs: <Placeholder>hosting log retention period</Placeholder>
+              Hosting logs: held by Vercel for the period its service sets. We do not copy or export them.
             </li>
           </ul>
           <p>
@@ -153,7 +154,8 @@ export function PrivacyPage() {
           </ul>
           <p>
             To use these rights, contact the Information Officer named above. Our manual under the
-            Promotion of Access to Information Act: <Placeholder>PAIA manual link</Placeholder>
+            Promotion of Access to Information Act is being prepared. Until it is published, send any
+            request under that Act to the Information Officer named above.
           </p>
           <p>
             You can reach the Information Regulator at{' '}

@@ -61,15 +61,14 @@ export const company = {
 // single client experienced. Both were indefensible under scrutiny.
 export const heroStats = [
   { value: 80, suffix: '%', prefix: 'up to ', label: 'Contract review time cut', detail: 'from 15-20 hours to 3-5 hours per document' },
-  { value: 25, suffix: 'm+', prefix: 'R', label: 'Contract value administered', detail: 'across 9 active NEC3 term service contracts' },
-  { value: 45, suffix: '+', prefix: '', label: 'Years of power-fleet leadership', detail: 'rotating equipment, outages and NEC contracts' },
 ] as const
 
 export type ProofPoint = { value: string; label: string; detail: string }
 
-// Verified delivery record, Business Plan v3.0 section 5.2. Client names and all
-// rand values from the anchor engagement are deliberately withheld: consent to
-// name the anchor is an open item in the plan itself.
+// Joseph Koeberg's own career record, delivered before and outside NOVATEK.
+// It is shown under his name only (see CaseStudies), never as NOVATEK results:
+// Business-Strategy-UNITAR-v1 section 11, founder decision 8 Dec 2026.
+export const trackRecordOwner = 'The career record of Joseph Koeberg, our senior domain adviser. These results come from his roles before NOVATEK, not from NOVATEK engagements.'
 export const trackRecord: ProofPoint[] = [
   {
     value: '45+',
@@ -90,11 +89,6 @@ export const trackRecord: ProofPoint[] = [
     value: '15%',
     label: 'UCLF improvement',
     detail: 'Achieved across that outage programme in 18 months',
-  },
-  {
-    value: 'Nov 2025',
-    label: 'Continuous anchor engagement',
-    detail: 'Embedded technical management delivered without interruption since',
   },
 ]
 
@@ -149,7 +143,7 @@ export const services: Service[] = [
     num: '05',
     title: 'Engineering Management & NEC Contract Administration',
     description:
-      'Technical operations management, project management, outage planning and full NEC3/NEC4 contract lifecycle administration, grounded in more than 45 years of power-fleet leadership. Including local-content declarations and the evidence that has to sit behind them.',
+      'Technical operations management, project management, outage planning and full NEC3/NEC4 contract lifecycle administration, drawing on the more than 45 years of power-fleet leadership of Joseph Koeberg, our senior domain adviser. Including local-content declarations and the evidence that has to sit behind them.',
     icon: HardHat,
     bullets: ['Outage planning', 'NEC3 / NEC4 lifecycle', 'SBD 6.2 and local-content evidence'],
   },
@@ -399,11 +393,11 @@ export const novaflow = {
   summary:
     'Our software is only as defensible as the industrial record it is correct about, and that record cannot be licensed, bought or scraped. It is earned in the workshop. NOVAFLOW is the flow-assets division that earns it: brand-agnostic service, repair, reliability and spares for pumps and valves, with NOVATEK’s intelligence layer built in.',
   lede:
-    'NOVAFLOW is NOVATEK’s flow-assets division: service, repair, reliability and spares for pumps and valves, with an agentic AI layer built in. It pairs more than 45 years of hands-on rotating-equipment experience with the AI, digital-twin and operations-intelligence platforms NOVATEK already runs in production.',
+    'NOVAFLOW is NOVATEK’s flow-assets division: service, repair, reliability and spares for pumps and valves, with an agentic AI layer built in. It pairs the more than 45 years of hands-on rotating-equipment experience of Joseph Koeberg, our senior domain adviser, with the AI, digital-twin and operations-intelligence platforms NOVATEK already runs in production.',
   tags: ['B-BBEE Level 1', 'Service and reliability led', 'Mining · Power · Water', 'SA and SADC'],
   structure: [
     'An internal division of NOVATEK, not a separate company and not a joint venture.',
-    'Led by a divisional head with more than 45 years in rotating equipment, not by the founder.',
+    'Led by a divisional head, not by the founder, drawing on Joseph Koeberg’s more than 45 years in rotating equipment.',
     'Self-funded from NOVATEK’s client delivery, and deliberately stoppable.',
   ],
   pillars: [
@@ -411,7 +405,7 @@ export const novaflow = {
       num: '01',
       title: 'Deep rotating-equipment expertise',
       description:
-        'Led by a divisional head with more than 45 years in power generation and heavy engineering, currently directing technical operations across ten active sites and nine NEC contracts. Service, refurbishment, installation and reliability for slurry, water, dewatering and process duty.',
+        'Draws on Joseph Koeberg’s more than 45 years in power generation and heavy engineering. In his own career he directs technical operations across ten sites and nine NEC contracts. Service, refurbishment, installation and reliability for slurry, water, dewatering and process duty.',
       icon: Wrench,
       bullets: [
         'Submersible and dewatering duty',
