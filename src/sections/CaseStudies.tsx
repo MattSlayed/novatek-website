@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { caseStudies, trackRecord, eyebrowFor } from '@/data/site'
+import { caseStudies, trackRecord, trackRecordOwner, eyebrowFor } from '@/data/site'
 import { fadeUp, fadeUpStagger, viewport } from '@/lib/motion'
 
 export function CaseStudies() {
@@ -16,12 +16,13 @@ export function CaseStudies() {
           description="Every case study is a live engagement under NDA. Numbers are direct measurements; client names are withheld. Sectors are accurate."
         />
 
+        <p className="mt-12 border-t border-slate-200 pt-8 text-sm text-charcoal/75">{trackRecordOwner}</p>
         <motion.dl
           variants={fadeUpStagger(0.06)}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
-          className="mt-12 border-t border-slate-200 pt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-slate-200"
+          className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-slate-200"
         >
           {trackRecord.map((p) => (
             <motion.div

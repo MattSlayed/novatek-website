@@ -63,25 +63,6 @@ export function Team() {
             <Card key={member.name} member={member} index={i + 1} />
           ))}
         </motion.div>
-
-        {/* The key-person disclosure lives here rather than on a card. It is the
-            same statement the business plan and the pitch deck both make, and it
-            is stated plainly because a funder will find it either way. */}
-        <motion.p
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewport}
-          className="mt-10 max-w-3xl text-charcoal/80 leading-relaxed"
-        >
-          The platform, the anchor engagement and the client relationship still route through the
-          founder. We say so here because we say so in our business plan and to every funder: it is
-          the company&rsquo;s principal key-person risk, and a second delivery lead is the first
-          hire the current funding round makes. Project-dependent work is extended by a vetted
-          associate bench engaged per project, and junior engineering is fed by a Wits Crucible
-          graduate pipeline. That lets a single engagement scale to the size the work demands
-          without carrying, or passing on, the overhead of a large permanent team.
-        </motion.p>
       </Container>
     </Section>
   )
