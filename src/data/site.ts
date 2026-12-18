@@ -843,6 +843,38 @@ export const homeSections = [
   { id: 'contact', label: 'Contact' },
 ] as const
 
+// Contact form copy. The topic list must match TOPICS in worker/enquiry.ts,
+// which rejects any other value.
+export const enquiryTopics = [
+  'NOVACORE demo',
+  'Partnership',
+  'Contract Analyst',
+  'Careers',
+  'Other',
+] as const
+
+export const enquiryForm = {
+  heading: 'Send us a query',
+  fields: {
+    name: 'Name',
+    email: 'Work email',
+    company: 'Company',
+    country: 'Country (optional)',
+    topic: 'What is it about?',
+    topicPlaceholder: 'Choose one',
+    message: 'Your message',
+  },
+  messageHint: 'The operation, the constraint and what you need to decide.',
+  privacyNote: 'We use what you send only to reply to your query.',
+  submit: 'Send query',
+  sending: 'Sending...',
+  sent: "Thanks, we've received your query. We'll reply within one working day.",
+  sendAnother: 'Send another query',
+  verification: 'The spam check did not complete. Please try again.',
+  failed: "Your query didn't send. Please email or phone us instead:",
+  invalid: 'Please check the highlighted field.',
+} as const
+
 export type HomeSectionId = (typeof homeSections)[number]['id']
 
 export function eyebrowFor(id: HomeSectionId): string {

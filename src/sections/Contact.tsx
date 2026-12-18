@@ -4,13 +4,14 @@ import { Phone, MapPin, ArrowUpRight } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { company, eyebrowFor } from '@/data/site'
+import { ContactForm } from './ContactForm'
 import { fadeUp, fadeUpStagger, viewport } from '@/lib/motion'
 
-// Deliberately no enquiry form. The previous one had no backend: it handed a
-// mailto: URL to the browser, which does nothing at all when the visitor has no
-// mail client registered - common on desktop, where most people use webmail in a
-// tab. The visitor saw no error and no confirmation, and the enquiry was lost.
-// A plain, visible address is worse-looking and strictly better-performing.
+// The query form (ContactForm) posts to a Worker that emails info@ and tells the
+// visitor whether it arrived. An earlier form only built a mailto: link, which
+// did nothing for visitors without a mail app, so enquiries were lost silently.
+// That is why the plain address stays visible under the form: it is the
+// fallback, and the only route if the form is not configured.
 export function Contact() {
   return (
     <Section id="contact" tone="canvas">
@@ -41,12 +42,14 @@ export function Contact() {
 
           <motion.div variants={fadeUp} className="lg:col-span-7">
             <div className="card-surface p-6 md:p-10 flex flex-col gap-8">
+              <ContactForm />
+
               <a
                 href={`mailto:${company.email}`}
                 className="group flex flex-col gap-3 focus-visible:outline-none"
               >
                 <span className="text-micro font-mono uppercase tracking-[0.14em] text-charcoal/60">
-                  Email us
+                  Or email us directly
                 </span>
                 <span className="inline-flex flex-wrap items-center gap-2 font-display text-h2 text-navy-500 tracking-tight transition-colors group-hover:text-cobalt-600 break-all">
                   {company.email}
@@ -95,7 +98,7 @@ export function Contact() {
               <p className="text-xs text-slate-500 leading-relaxed">
                 We respond within one working day. Tell us the operation, the constraint and what
                 you need to decide, and we'll come back with a scoped view of what is achievable.
-                This site has no forms, cookies or analytics. See our{' '}
+                This site sets no cookies of its own and runs no analytics. See our{' '}
                 <Link to="/privacy" className="underline hover:text-cobalt-600 transition-colors">
                   Privacy Policy
                 </Link>

@@ -12,7 +12,7 @@ Marketing site for **NOVATEK LLC** - a South African AI and operations-intellige
 | Styling | Tailwind CSS 3 (brand tokens in `tailwind.config.ts`) |
 | Motion | Framer Motion 11 |
 | Icons | lucide-react |
-| Hosting | Cloudflare Workers static assets (static SPA) |
+| Hosting | Cloudflare Workers static assets (static SPA), plus one Worker route for the contact form |
 
 ## Local development
 
@@ -47,6 +47,9 @@ novatek-website/
 │   ├── _headers               # Security + cache headers
 │   ├── robots.txt
 │   └── sitemap.xml
+├── worker/                    # Cloudflare Worker: /api/enquiry (contact form)
+│   ├── index.ts               # Routes /api/*; everything else is static assets
+│   └── enquiry.ts             # Validation, Turnstile check, email to info@
 ├── src/
 │   ├── components/            # Layout shell + reusable UI
 │   │   ├── Logo.tsx
@@ -128,6 +131,21 @@ Deployment is driven by `wrangler.jsonc`, which declares this as an **assets-onl
    - **Root directory:** `/` (default)
 
 The `name` field in `wrangler.jsonc` must match the Worker in your dashboard, or uploads will target the wrong Worker.
+
+### Contact form (one-time setup)
+
+The query form on the contact section posts to `/api/enquiry`, handled by `worker/index.ts` and `worker/enquiry.ts`. The Worker runs only for `/api/*` (`run_worker_first` in `wrangler.jsonc`); every other path is still served straight from `./dist`. The form is hidden until a Turnstile site key is set at build time, so the site works as before until these steps are done.
+
+1. **Turnstile.** In the Cloudflare dashboard, create a Turnstile widget for `novatekllc.co.za` and `www.novatekllc.co.za`.
+   - Set the **site key** as a build variable named `VITE_TURNSTILE_SITE_KEY` (Worker > Settings > Build > Variables).
+   - Set the **secret key** as a Worker secret: `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+2. **Email sending.** Onboard `novatekllc.co.za` to Cloudflare Email Service for sending, so `website@novatekllc.co.za` (`ENQUIRY_FROM_ADDRESS` in `wrangler.jsonc`) can send. Verify `info@novatekllc.co.za` as a destination address. The `send_email` binding is locked to that one address.
+   - **Check before changing DNS:** our mail is on Google Workspace. Do not replace the domain's existing MX records; onboarding for sending should only need the SPF/DKIM records Cloudflare shows. Confirm nothing in the dashboard proposes to change MX.
+3. **Test.** Send a query from a phone and from a desktop browser, and confirm it lands in info@ (not spam) with the visitor's address as Reply-To.
+
+Local testing: copy `.env.example` to `.env.local` and `.dev.vars.example` to `.dev.vars` (both use Cloudflare's always-pass test keys), then `npm run build && npx wrangler dev`.
+
+If something is not configured, `/api/enquiry` answers 503 and the form shows the email address and phone number instead, so a query is never silently lost.
 
 ### Validating deploy config locally
 
