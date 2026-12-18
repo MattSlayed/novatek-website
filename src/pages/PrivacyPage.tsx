@@ -2,18 +2,19 @@ import { CompanyDetails, LegalPage, LegalSection } from '@/components/LegalPage'
 import { Seo } from '@/components/Seo'
 
 // Section 04 is a factual claim about the build. Recheck it if forms, cookies,
-// analytics or third-party scripts are ever added to the site.
+// analytics or third-party scripts are ever added to the site. Sections 03, 04, 06, 07
+// and 08 describe the PostHog setup in src/lib/analytics.ts: change them together.
 export function PrivacyPage() {
   return (
     <>
       <Seo
         title="Privacy Policy | NOVATEK"
-        description="What personal information the NOVATEK website and enquiries involve, and your rights under POPIA. Draft for legal review."
+        description="What personal information the NOVATEK website, its cookie-free visitor statistics and enquiries involve, and your rights under POPIA. Draft for legal review."
         path="/privacy"
       />
       <LegalPage
         title="Privacy Policy"
-        intro="This site has no forms, no accounts, no cookies and no analytics. We receive personal information in two ways: when you contact us, and through the technical logs our hosting provider keeps. This policy explains both, as the Protection of Personal Information Act 4 of 2013 (POPIA) requires."
+        intro="This site has no forms, no accounts and no cookies. We receive personal information in three ways: when you contact us, through the technical logs our hosting provider keeps, and through cookie-free visitor statistics. This policy explains all three, as the Protection of Personal Information Act 4 of 2013 (POPIA) requires."
       >
         <LegalSection num="01" title="Who is responsible">
           <p>NOVATEK LLC is the responsible party for the personal information described here.</p>
@@ -52,6 +53,16 @@ export function PrivacyPage() {
               hosting provider handles technical information about each request: your IP address,
               browser and device details, the page requested, and the date and time.
             </li>
+            <li>
+              <strong className="font-medium text-navy-500">Visitor statistics:</strong> when you
+              view a page, our analytics provider PostHog receives the page address, the page you
+              came from, your browser, device type and screen size, roughly how long you stayed, and
+              which links and buttons you clicked. It does not receive anything you type. To count
+              visitors without cookies, PostHog combines your IP address and browser details with a
+              random value that changes every day and turns them into a code that cannot be reversed.
+              It deletes that day&apos;s random value once the day&apos;s visits are counted, so it
+              cannot recognise you on a later day or link your visits to you by name.
+            </li>
           </ul>
           <p>
             We do not ask for special personal information, such as health or biometric details.
@@ -63,11 +74,16 @@ export function PrivacyPage() {
           <ul>
             <li>It has no enquiry forms, sign-ups or accounts.</li>
             <li>It sets no cookies and stores nothing in your browser.</li>
-            <li>It runs no analytics, advertising or tracking scripts.</li>
+            <li>
+              It runs no advertising scripts and does not follow you to other sites. Its only analytics
+              are the cookie-free visitor statistics described above. They do not record your screen
+              or your session, and they respect your browser&apos;s Do Not Track setting.
+            </li>
             <li>
               It serves its fonts and images from our own domain, so loading a page does not send
               your details to a font or image service.
             </li>
+            <li>We do not use visitor statistics to identify you, and we do not combine them with your enquiries.</li>
           </ul>
           <p>
             We do not sell personal information, and we do not add you to a marketing list unless you
@@ -85,6 +101,11 @@ export function PrivacyPage() {
               To run our business and keep the site secure and working. This is our legitimate
               interest (section 11(1)(f)).
             </li>
+            <li>
+              To understand which pages are useful and improve the site, using the visitor statistics
+              described above. This is also our legitimate interest (section 11(1)(f)). You can object
+              at any time, as section 10 explains, or turn on Do Not Track in your browser.
+            </li>
             <li>To keep records that the law requires us to keep (section 11(1)(c)).</li>
           </ul>
         </LegalSection>
@@ -100,6 +121,10 @@ export function PrivacyPage() {
               (Google Workspace), so it holds the messages you send us.
             </li>
             <li>
+              <strong className="font-medium text-navy-500">PostHog</strong> provides our visitor
+              statistics and holds the information described above in its European Union data centre.
+            </li>
+            <li>
               Professional advisers or authorities, if we need to share information with them or the
               law requires it.
             </li>
@@ -109,14 +134,16 @@ export function PrivacyPage() {
         <LegalSection num="07" title="Information leaving South Africa">
           <p>
             Vercel and Google are United States companies that run data centres in several countries,
-            so this information may be processed outside South Africa.
+            so this information may be processed outside South Africa. PostHog stores our visitor
+            statistics in Frankfurt, Germany.
           </p>
           <p>
-            Countries involved: the United States and the other countries where Vercel and Google run their services.
+            Countries involved: the United States and the other countries where Vercel and Google run
+            their services, and Germany for PostHog.
           </p>
           <p>
-            Basis for the transfer under POPIA section 72: Vercel and Google are bound by data
-            processing terms with us that require them to protect your information to a standard
+            Basis for the transfer under POPIA section 72: Vercel, Google and PostHog are bound by
+            data processing terms with us that require them to protect your information to a standard
             comparable to POPIA (section 72(1)(a)).
           </p>
         </LegalSection>
@@ -128,6 +155,10 @@ export function PrivacyPage() {
             </li>
             <li>
               Hosting logs: held by Vercel for the period its service sets. We do not copy or export them.
+            </li>
+            <li>
+              Visitor statistics: held by PostHog for the period its service sets for our plan, then
+              deleted. The daily random value used to count visitors is deleted after one day.
             </li>
           </ul>
           <p>

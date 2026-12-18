@@ -95,7 +95,7 @@ export function Contact() {
               <p className="text-xs text-slate-500 leading-relaxed">
                 We respond within one working day. Tell us the operation, the constraint and what
                 you need to decide, and we'll come back with a scoped view of what is achievable.
-                This site has no forms, cookies or analytics. See our{' '}
+                This site has no forms and sets no cookies. Its visitor statistics are cookie-free. See our{' '}
                 <Link to="/privacy" className="underline hover:text-cobalt-600 transition-colors">
                   Privacy Policy
                 </Link>
