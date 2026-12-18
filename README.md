@@ -163,3 +163,17 @@ This site supersedes the prior pure-HTML/CSS/JS draft (v1.2) and the print-first
 ---
 
 © NOVATEK LLC (Pty) Ltd. B-BBEE Level 1 · POPIA compliant · Data stored in South Africa.
+
+## Visitor analytics (PostHog, cookie-free)
+
+`src/lib/analytics.ts` loads PostHog in cookieless mode: no cookies, nothing in localStorage or sessionStorage, no session recording, no consent banner. Data goes to PostHog Cloud EU (Frankfurt).
+
+It only runs in a production build when `VITE_POSTHOG_KEY` is set. With no key the site ships with no analytics, exactly as before.
+
+To switch it on:
+
+1. Create a PostHog Cloud **EU** project (the region is fixed at signup).
+2. In PostHog, go to **Settings > Project > Web analytics** and turn on **Enable cookieless tracking**. Without this, PostHog drops every event.
+3. Copy the **Project API key** (starts with `phc_`) into the host's build environment variables as `VITE_POSTHOG_KEY` (see `.env.example`), then redeploy.
+
+If you change what is collected, update sections 03 to 08 of `src/pages/PrivacyPage.tsx` in the same commit.
