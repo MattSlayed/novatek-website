@@ -84,10 +84,6 @@ export function CompanyDetails({ children }: { children?: ReactNode }) {
       <dd>
         <a href={`mailto:${company.email}`}>{company.email}</a>
       </dd>
-      <dt className="font-medium text-navy-500">Telephone</dt>
-      <dd>
-        <a href={`tel:${company.phone.replace(/[^+\d]/g, '')}`}>{company.phone}</a>
-      </dd>
       {children}
     </dl>
   )

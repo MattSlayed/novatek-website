@@ -1,21 +1,22 @@
 import { Link } from 'react-router-dom'
-import { CompanyDetails, LegalPage, LegalSection, Placeholder } from '@/components/LegalPage'
+import { CompanyDetails, LegalPage, LegalSection } from '@/components/LegalPage'
 import { Seo } from '@/components/Seo'
 import { company } from '@/data/site'
 
 // Section 04 is a factual claim about the build. Recheck it if forms, cookies,
-// analytics or third-party scripts are ever added to the site.
+// analytics or third-party scripts change. The contact form and its Turnstile
+// check are described in sections 03, 04, 06 and 07.
 export function PrivacyPage() {
   return (
     <>
       <Seo
         title="Privacy Policy | NOVATEK"
-        description="What personal information the NOVATEK website and enquiries involve, and your rights under POPIA. Draft for legal review."
+        description="What personal information the NOVATEK website, its query form and enquiries involve, and your rights under POPIA. Draft for legal review."
         path="/privacy"
       />
       <LegalPage
         title="Privacy Policy"
-        intro="This site has no forms, no accounts, no cookies and no analytics. We receive personal information in two ways: when you contact us, and through the technical logs our hosting provider keeps. This policy explains both, as the Protection of Personal Information Act 4 of 2013 (POPIA) requires."
+        intro="This site has one query form, and no accounts, no cookies of its own and no analytics. We receive personal information in two ways: when you contact us, by the form or by email, and through the technical logs our hosting provider keeps. This policy explains both, as the Protection of Personal Information Act 4 of 2013 (POPIA) requires."
       >
         <LegalSection num="01" title="Who is responsible">
           <p>{company.legalName} is the responsible party for the personal information described here.</p>
@@ -24,7 +25,7 @@ export function PrivacyPage() {
             <dd>{company.informationOfficer}</dd>
             <dt className="font-medium text-navy-500">Information Officer email</dt>
             <dd>
-              <a href={`mailto:${company.email}`}>{company.email}</a>
+              <a href="mailto:matthew@novatekllc.co.za">matthew@novatekllc.co.za</a>
             </dd>
           </CompanyDetails>
         </LegalSection>
@@ -40,12 +41,16 @@ export function PrivacyPage() {
         <LegalSection num="03" title="What we receive">
           <ul>
             <li>
-              <strong className="font-medium text-navy-500">When you email us:</strong> your email
-              address, your name and whatever you include in your message.
+              <strong className="font-medium text-navy-500">When you use the query form:</strong>{' '}
+              your name, work email, company, country if you give it, the topic you choose and your
+              message. The form sends these to us by email and does not store them anywhere else.
+              To stop spam, Cloudflare Turnstile checks that the form is being used by a person. It
+              loads only once you start filling in the form, and it processes your IP address and
+              browser details for that check.
             </li>
             <li>
-              <strong className="font-medium text-navy-500">When you phone us:</strong> your number
-              and what you tell us on the call.
+              <strong className="font-medium text-navy-500">When you email us:</strong> your email
+              address, your name and whatever you include in your message.
             </li>
             <li>
               <strong className="font-medium text-navy-500">When you visit the site:</strong> our
@@ -61,8 +66,11 @@ export function PrivacyPage() {
 
         <LegalSection num="04" title="What this site does not do">
           <ul>
-            <li>It has no enquiry forms, sign-ups or accounts.</li>
-            <li>It sets no cookies and stores nothing in your browser.</li>
+            <li>It has no sign-ups or accounts. Its only form is the query form described above.</li>
+            <li>
+              It sets no cookies of its own and stores nothing in your browser. Cloudflare Turnstile
+              may use what its own privacy terms describe, and only once you start using the form.
+            </li>
             <li>It runs no analytics, advertising or tracking scripts.</li>
             <li>
               It serves its fonts and images from our own domain, so loading a page does not send
@@ -96,8 +104,12 @@ export function PrivacyPage() {
               handles the technical information described above.
             </li>
             <li>
-              <strong className="font-medium text-navy-500">Google Workspace</strong> provides our
-              email, so Google holds the messages you send us.
+              <strong className="font-medium text-navy-500">Cloudflare</strong> runs the query form:
+              it checks the form is used by a person (Turnstile) and sends your query to our inbox.
+            </li>
+            <li>
+              <strong className="font-medium text-navy-500">Google</strong> provides our email
+              (Google Workspace), so it holds the messages you send us.
             </li>
             <li>
               Professional advisers or authorities, if we need to share information with them or the
@@ -108,27 +120,27 @@ export function PrivacyPage() {
 
         <LegalSection num="07" title="Information leaving South Africa">
           <p>
-            Vercel and Google are United States companies that operate in several countries, so this
-            information may be processed outside South Africa, including in the United States.
+            Vercel, Cloudflare and Google are United States companies that run data centres in
+            several countries, so this information may be processed outside South Africa.
           </p>
           <p>
-            Basis for the transfer under POPIA section 72:{' '}
-            <Placeholder>section 72 transfer basis</Placeholder>
+            Countries involved: the United States and the other countries where Vercel, Cloudflare
+            and Google run their services.
+          </p>
+          <p>
+            Basis for the transfer under POPIA section 72: Vercel, Cloudflare and Google are bound by data
+            processing terms with us that require them to protect your information to a standard
+            comparable to POPIA (section 72(1)(a)).
           </p>
         </LegalSection>
 
         <LegalSection num="08" title="How long we keep it">
           <ul>
             <li>
-              Enquiries that do not lead to work: 12 months after our last contact with you.
+              Enquiries that do not lead to work: 12 months from our last contact with you.
             </li>
             <li>
-              Hosting logs: about 1 hour in our Vercel account. Vercel may keep some records for
-              longer under{' '}
-              <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
-                its own privacy policy
-              </a>
-              .
+              Hosting logs: held by Vercel for the period its service sets. We do not copy or export them.
             </li>
           </ul>
           <p>
