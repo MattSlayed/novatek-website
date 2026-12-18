@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Phone, MapPin, ArrowUpRight } from 'lucide-react'
+import { MapPin, ArrowUpRight } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { company, eyebrowFor } from '@/data/site'
@@ -62,26 +62,7 @@ export function Contact() {
 
               <div className="border-t border-slate-200" />
 
-              <dl className="grid gap-6 sm:grid-cols-2">
-                <div className="flex items-start gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-cobalt-50 text-cobalt-600">
-                    <Phone className="h-4 w-4" strokeWidth={1.7} />
-                  </span>
-                  <div className="flex flex-col gap-0.5">
-                    <dt className="text-micro font-mono uppercase tracking-[0.14em] text-charcoal/60">
-                      Telephone
-                    </dt>
-                    <dd>
-                      <a
-                        href={`tel:${company.phone.replace(/[^+\d]/g, '')}`}
-                        className="text-charcoal hover:text-cobalt-600 transition-colors"
-                      >
-                        {company.phone}
-                      </a>
-                    </dd>
-                  </div>
-                </div>
-
+              <dl className="grid gap-6">
                 <div className="flex items-start gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-cobalt-50 text-cobalt-600">
                     <MapPin className="h-4 w-4" strokeWidth={1.7} />

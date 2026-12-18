@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Logo } from './Logo'
 import { Container } from './ui/Container'
 import { company, navLinks } from '@/data/site'
-import { Mail, Phone, MapPin, ShieldCheck, Lock } from 'lucide-react'
+import { Mail, MapPin, ShieldCheck, Lock } from 'lucide-react'
 
 function useSastClock() {
   const [time, setTime] = useState('')
@@ -90,15 +90,6 @@ export function Footer() {
                   className="hover:text-cobalt-400 transition-colors"
                 >
                   {company.email}
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 text-cobalt-400" aria-hidden="true" />
-                <a
-                  href={`tel:${company.phone.replace(/[^+\d]/g, '')}`}
-                  className="hover:text-cobalt-400 transition-colors"
-                >
-                  {company.phone}
                 </a>
               </li>
               <li className="flex items-center gap-3">

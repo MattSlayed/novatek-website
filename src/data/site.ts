@@ -46,7 +46,6 @@ export const company = {
   domain: 'www.novatekllc.co.za',
   url: 'https://www.novatekllc.co.za',
   email: 'info@novatekllc.co.za',
-  phone: '+27 82 680 5571',
   region: 'South Africa',
   timezone: 'Africa/Johannesburg',
   mission:
@@ -871,7 +870,7 @@ export const enquiryForm = {
   sent: "Thanks, we've received your query. We'll reply within one working day.",
   sendAnother: 'Send another query',
   verification: 'The spam check did not complete. Please try again.',
-  failed: "Your query didn't send. Please email or phone us instead:",
+  failed: "Your query didn't send. Please email us instead at",
   invalid: 'Please check the highlighted field.',
 } as const
 

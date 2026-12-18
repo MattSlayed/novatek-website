@@ -145,7 +145,7 @@ The query form on the contact section posts to `/api/enquiry`, handled by `worke
 
 Local testing: copy `.env.example` to `.env.local` and `.dev.vars.example` to `.dev.vars` (both use Cloudflare's always-pass test keys), then `npm run build && npx wrangler dev`.
 
-If something is not configured, `/api/enquiry` answers 503 and the form shows the email address and phone number instead, so a query is never silently lost.
+If something is not configured, `/api/enquiry` answers 503 and the form shows the email address instead, so a query is never silently lost.
 
 ### Validating deploy config locally
 

@@ -6,7 +6,7 @@ import { company, enquiryForm, enquiryTopics } from '@/data/site'
 
 // Posts to /api/enquiry (worker/enquiry.ts), which checks Turnstile on the
 // server and emails info@. Unlike the old mailto: form, every outcome is shown:
-// sent, or failed with the address and phone number to use instead.
+// sent, or failed with the email address to use instead.
 //
 // Turnstile's script is a third-party script, so it loads only once someone
 // starts filling the form. Visitors who never touch the form load nothing from
@@ -315,10 +315,6 @@ export function ContactForm({ locale = 'en' }: { locale?: 'en' | 'ja' }) {
             {enquiryForm.failed}{' '}
             <a href={`mailto:${company.email}`} className="underline">
               {company.email}
-            </a>{' '}
-            or{' '}
-            <a href={`tel:${company.phone.replace(/[^+\d]/g, '')}`} className="underline">
-              {company.phone}
             </a>
             .
           </p>

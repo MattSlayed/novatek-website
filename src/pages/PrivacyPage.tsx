@@ -14,7 +14,7 @@ export function PrivacyPage() {
       />
       <LegalPage
         title="Privacy Policy"
-        intro="This site has one query form, and no accounts, no cookies of its own and no analytics. We receive personal information in two ways: when you contact us, by the form, email or phone, and through the technical logs our hosting provider keeps. This policy explains both, as the Protection of Personal Information Act 4 of 2013 (POPIA) requires."
+        intro="This site has one query form, and no accounts, no cookies of its own and no analytics. We receive personal information in two ways: when you contact us, by the form or by email, and through the technical logs our hosting provider keeps. This policy explains both, as the Protection of Personal Information Act 4 of 2013 (POPIA) requires."
       >
         <LegalSection num="01" title="Who is responsible">
           <p>NOVATEK LLC is the responsible party for the personal information described here.</p>
@@ -51,10 +51,6 @@ export function PrivacyPage() {
             <li>
               <strong className="font-medium text-navy-500">When you email us:</strong> your email
               address, your name and whatever you include in your message.
-            </li>
-            <li>
-              <strong className="font-medium text-navy-500">When you phone us:</strong> your number
-              and what you tell us on the call.
             </li>
             <li>
               <strong className="font-medium text-navy-500">When you visit the site:</strong> our
