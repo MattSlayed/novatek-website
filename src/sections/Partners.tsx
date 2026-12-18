@@ -14,7 +14,7 @@ export function Partners() {
           eyebrow={eyebrowFor('partners')}
           title="Backed by a small, deliberate network."
           italic="Not a logo wall."
-          description="Three relationships that extend what NOVATEK can deliver: infrastructure, governance alignment and talent - each chosen for a specific reason, not for the badge."
+          description="Five relationships that extend what NOVATEK can deliver: infrastructure, governance alignment, talent, graph technology and links with Japan - each chosen for a specific reason, not for the badge."
         />
 
         <motion.div

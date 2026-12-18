@@ -14,7 +14,7 @@ export function PartnersPage() {
     <>
       <Seo
         title="Partners & Associations | NOVATEK"
-        description="LiquidC2, the South African Artificial Intelligence Association (SAAIA), and Wits Crucible - the network NOVATEK builds infrastructure, governance alignment and talent on."
+        description="LiquidC2, the South African Artificial Intelligence Association (SAAIA), Wits Crucible, the Neo4j Startup Program and UNITAR Empower Africa - the network NOVATEK builds infrastructure, governance alignment, talent, graph technology and links with Japan on."
         path="/partners"
       />
 
@@ -48,8 +48,8 @@ export function PartnersPage() {
             </h1>
             <p className="mt-6 text-body-lg text-charcoal/85 leading-relaxed">
               These are our esteemed partners in building a more intelligently augmented
-              society - each chosen for a specific reason: infrastructure, governance alignment
-              or talent.
+              society - each chosen for a specific reason: infrastructure, governance alignment,
+              talent, graph technology or links with Japan.
             </p>
           </motion.div>
         </Container>
@@ -59,8 +59,8 @@ export function PartnersPage() {
         <Container size="wide">
           <SectionHeader
             eyebrow="Who we work alongside"
-            title="Three relationships,"
-            italic="three different jobs."
+            title="Five relationships,"
+            italic="five different jobs."
           />
 
           <motion.div

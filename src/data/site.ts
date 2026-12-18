@@ -466,7 +466,6 @@ export const novaflow = {
       region: 'SADC',
       points: [
         'South Africa exported roughly US$433m of pumps and US$185m of valves into the region in 2024, led by the DRC, Zambia, Namibia, Mozambique and Botswana.',
-        'An existing Botswana engagement gives NOVATEK a live regional foothold.',
         'The discipline is explicit and does not change with scale: project by project, follow the customer, no branch build-out and no stocking.',
       ],
     },
@@ -832,7 +831,7 @@ export const homeSections = [
   { id: 'contract-analyst', label: 'In client delivery' },
   { id: 'services', label: 'What we do' },
   { id: 'about', label: 'Who we are' },
-  { id: 'integrations', label: 'Built on what you have' },
+  { id: 'integrations', label: 'Designed to connect' },
   { id: 'novaflow', label: 'Flow assets' },
   { id: 'cases', label: 'Proven outcomes' },
   { id: 'team', label: 'Our team' },
@@ -894,7 +893,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Who does NOVATEK serve?',
-    a: 'Industrial enterprises of roughly 50 to 500 employees with small in-house IT teams: valves, pumps, fabrication, mining services and construction, plus power generation and energy-transition work. Cross-border delivery is proven rather than theoretical, from an active Botswana engagement, and the architecture is per-jurisdiction by design, so the same system fits any market that governs where its data lives and how much of its content must be local. We also serve B-BBEE-conscious procurement across government, SOEs and large enterprise.',
+    a: 'Industrial enterprises of roughly 50 to 500 employees with small in-house IT teams: valves, pumps, fabrication, mining services and construction, plus power generation and energy-transition work. The architecture is per-jurisdiction by design, so the same system fits any market that governs where its data lives and how much of its content must be local. We also serve B-BBEE-conscious procurement across government, SOEs and large enterprise.',
   },
   {
     q: 'Where is our data stored, and does any of it leave the country?',
@@ -1059,6 +1058,26 @@ export const partners: Partner[] = [
     href: 'https://witscrucible.org/',
     icon: GraduationCap,
     logo: '/logos/wits-crucible.png',
+  },
+  {
+    slug: 'neo4j',
+    name: 'Neo4j Startup Program',
+    category: 'Technology program',
+    summary: 'Member of the Neo4j Startup Program for companies building on graph databases.',
+    description:
+      'NOVATEK is a member of the Neo4j Startup Program, which gives startups building on Neo4j access to Neo4j Enterprise. Our platform holds each operation as a knowledge graph, so the programme supports the core of what we build.',
+    href: 'https://neo4j.com/neo-startup-program/',
+    icon: Network,
+  },
+  {
+    slug: 'unitar-empower-africa',
+    name: 'UNITAR Empower Africa',
+    category: 'Programme participation',
+    summary: 'Participant in UNITAR’s Empower Africa programme, Phase III (Tokyo, February 2027).',
+    description:
+      'NOVATEK’s founder takes part in the Empower Africa programme of the United Nations Institute for Training and Research (UNITAR), run with the support of the Government and people of Japan to build skills and partnerships between Africa and Japan. Phase III takes place in Tokyo in February 2027.',
+    href: 'https://unitar.org/about/news-stories/news/unitar-and-japan-launch-ticad9-programme-african-youth-and-women',
+    icon: Globe,
   },
 ]
 
