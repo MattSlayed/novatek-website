@@ -3,12 +3,32 @@
   // Must match the Worker connected in the Cloudflare dashboard, not the repo name.
   "name": "novatekllc",
   "compatibility_date": "2026-07-08",
-  // Assets-only Worker: no `main` entry point, Cloudflare serves ./dist directly.
-  // `_headers` lives in public/ and is copied into dist/ by Vite; Workers reads it there.
+  // The Worker only handles /api/* (the contact form). Every other request is
+  // served straight from ./dist without running any code.
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Unmatched paths serve index.html with 200 so React Router can handle them.
     // This replaces the Pages-era `/* /index.html 200` rule in public/_redirects.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Contact form email. Locked to one recipient: this binding cannot send
+  // anywhere except info@, whatever the form submits.
+  "send_email": [
+    {
+      "name": "ENQUIRY_EMAIL",
+      "destination_address": "info@novatekllc.co.za"
+    }
+  ],
+  "vars": {
+    // Sender address on the domain onboarded to Cloudflare Email Service.
+    "ENQUIRY_FROM_ADDRESS": "website@novatekllc.co.za",
+    "ENQUIRY_TO_ADDRESS": "info@novatekllc.co.za",
+    // Pages allowed to post to /api/enquiry.
+    "ALLOWED_ORIGINS": "https://www.novatekllc.co.za,https://novatekllc.co.za"
   }
+  // Secret, not in this file: TURNSTILE_SECRET_KEY.
+  // Set it with `npx wrangler secret put TURNSTILE_SECRET_KEY`.
 }
