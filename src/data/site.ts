@@ -730,13 +730,6 @@ export const team: readonly TeamMember[] = [
     note: 'Architected and built the platform, and led the anchor engagement with subcontracted delivery support.',
   },
   {
-    name: 'Lungile Mginqi',
-    role: 'Strategy & Governance',
-    group: 'Advisory',
-    capabilities: ['Enterprise IT governance', 'Group CIO'],
-    note: 'Former Group CIO of a JSE-listed energy and chemicals major: more than 30,000 employees across 33 countries. Twelve years at Accenture.',
-  },
-  {
     name: 'Joseph Koeberg',
     role: 'Senior Domain SME',
     group: 'Advisory',
@@ -759,10 +752,10 @@ export const team: readonly TeamMember[] = [
   },
   {
     name: 'Joshua Koeberg',
-    role: 'Contract Supervisor',
+    role: 'Contracts Manager',
     group: 'Delivery',
     capabilities: ['Contract execution', 'Compliance oversight'],
-    note: 'Contract execution and compliance oversight across active NEC engagements.',
+    note: 'Manages contract execution and compliance on NEC contracts.',
   },
 ] as const
 
