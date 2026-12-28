@@ -5,6 +5,7 @@ import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
 import { Seo } from '@/components/Seo'
 import { manifesto } from '@/data/site'
+import { HybridHelix } from '@/sections/visuals/HybridHelix'
 
 // The founder's manifesto. Copy lives in site.ts (`manifesto`); this file only
 // lays it out as one readable column.
@@ -55,6 +56,8 @@ export function ManifestoPage() {
               </h1>
               <p className="text-body-lg text-charcoal/85 leading-relaxed">{manifesto.opening}</p>
             </header>
+
+            <HybridHelix />
 
             {manifesto.sections.map((s) => (
               <Block key={s.heading} heading={s.heading} paragraphs={s.paragraphs} />
