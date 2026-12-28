@@ -11,9 +11,9 @@ export function CaseStudies() {
       <Container size="wide">
         <SectionHeader
           eyebrow={eyebrowFor('cases')}
-          title="Anonymised, but"
-          italic="real."
-          description="Each case study comes from a real engagement under NDA. Numbers are direct measurements; client names are withheld. Sectors are accurate."
+          title="Designed examples,"
+          italic="not client results."
+          description="These four examples show the kinds of problems NOVATEK is built to solve, and how we would approach each one. They are designed scenarios, so they carry no client names and no measured results."
         />
 
         <p className="mt-12 border-t border-slate-200 pt-8 text-sm text-charcoal/75">{trackRecordOwner}</p>
@@ -57,7 +57,7 @@ export function CaseStudies() {
             >
               <header className="flex flex-col gap-3 p-6 md:p-8 border-b border-slate-200 md:flex-row md:items-center md:justify-between">
                 <div className="flex flex-col gap-1">
-                  <span className="taxonomy-num">CASE STUDY {cs.num}</span>
+                  <span className="taxonomy-num">EXAMPLE {cs.num}</span>
                   <span className="text-sm font-medium text-charcoal">
                     {cs.client}
                   </span>
@@ -75,26 +75,7 @@ export function CaseStudies() {
               </header>
 
               <div className="grid md:grid-cols-12">
-                <div className="md:col-span-4 bg-gradient-subtle border-b md:border-b-0 md:border-r border-slate-200 p-6 md:p-8 flex flex-col gap-6 justify-center">
-                  {cs.metrics.map((m) => (
-                    <div key={m.label} className="flex flex-col gap-1">
-                      <div
-                        className={
-                          m.emphasis
-                            ? 'font-display tabular-numerals text-3xl md:text-4xl text-cobalt-600 tracking-tight'
-                            : 'font-display tabular-numerals text-xl text-navy-500'
-                        }
-                      >
-                        {m.value}
-                      </div>
-                      <div className="text-micro font-mono uppercase tracking-[0.14em] text-slate-500">
-                        {m.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="md:col-span-8 p-6 md:p-8 flex flex-col gap-6 justify-center">
+                <div className="md:col-span-12 p-6 md:p-8 flex flex-col gap-6 justify-center">
                   <h3 className="text-h3 text-navy-500 leading-tight">
                     {cs.title}
                   </h3>
@@ -102,7 +83,7 @@ export function CaseStudies() {
                     {[
                       ['Challenge', cs.challenge],
                       ['Solution', cs.solution],
-                      ['Outcome', cs.outcome],
+                      ['What it is designed to do', cs.outcome],
                     ].map(([label, body]) => (
                       <div key={label} className="flex flex-col gap-2">
                         <h4 className="eyebrow">{label}</h4>

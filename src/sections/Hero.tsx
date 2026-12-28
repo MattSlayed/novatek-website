@@ -98,7 +98,7 @@ export function Hero() {
               className="flex flex-wrap items-center gap-3"
             >
               <LinkButton href="#cases" size="lg" withArrow>
-                See case studies
+                See examples
               </LinkButton>
               <LinkButton href="/platform" variant="ghost" size="lg">
                 Meet NOVACORE

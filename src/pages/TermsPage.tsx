@@ -41,8 +41,8 @@ export function TermsPage() {
             or free of errors. Please confirm anything important with us before you rely on it.
           </p>
           <p>
-            Figures and case studies describe specific past engagements. Your results will depend on
-            your own operation. Demonstrations may use simulated or sample data, and what we describe
+            The examples on this site are designed scenarios, not results from client engagements.
+            Your results will depend on your own operation. Demonstrations may use simulated or sample data, and what we describe
             may change as our products develop.
           </p>
         </LegalSection>

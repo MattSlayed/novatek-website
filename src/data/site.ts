@@ -61,7 +61,7 @@ export const company = {
 // average, and "R835K+" summed two unrelated engagements into an aggregate no
 // single client experienced. Both were indefensible under scrutiny.
 export const heroStats = [
-  { value: 75, suffix: '–80%', prefix: '', label: 'Less contract review time', detail: 'from 15-20 hours to 3-5 hours per document, measured in one client engagement' },
+  { value: 75, suffix: '–80%', prefix: '', label: 'Less contract review time', detail: 'from 15-20 hours to 3-5 hours per document' },
 ] as const
 
 export type ProofPoint = { value: string; label: string; detail: string }
@@ -519,85 +519,69 @@ export const novaflow = {
   ],
 } as const
 
+// Designed examples, not client results: the founder confirmed on 28 Dec 2026
+// that these four were designed. They carry no measured figures, and the
+// section says so in plain words. Do not add numbers back unless they come
+// from a real, delivered engagement.
 export type CaseStudy = {
   num: string
+  /** The setting the example is designed for. */
   client: string
   title: string
   tags: string[]
   challenge: string
   solution: string
   outcome: string
-  metrics: { value: string; label: string; emphasis?: boolean }[]
 }
 
 export const caseStudies: CaseStudy[] = [
   {
     num: '01',
-    client: 'Engineering Services Firm - NEC Contract Environment',
-    title: 'AI-Powered Contract Analysis Assembly Line',
+    client: 'Engineering services firm working under NEC contracts',
+    title: 'AI-assisted contract review',
     tags: ['AI', 'Document Analysis', 'Risk'],
     challenge:
-      'Manual review of NEC-standard agreements consumed 15–20 hours per document, creating procurement bottlenecks and inconsistent risk classification.',
+      'Reviewing each NEC contract by hand takes many hours, slows procurement down, and different reviewers classify the same risk in different ways.',
     solution:
-      'A modular AI assembly line with 100+ pre-built clause modules, structured extraction, and an 8-category risk taxonomy - every output traceable to source.',
+      'A set of pre-built clause modules extracts the key terms and sorts each risk into one of eight defined categories. Every finding points back to the clause it came from.',
     outcome:
-      'Review time reduced 75–80%. Consistent, audit-ready risk reports delivered in 3–5 hours.',
-    metrics: [
-      { value: '75–80%', label: 'Time reduction', emphasis: true },
-      { value: '100+', label: 'Pre-built modules' },
-      { value: '8', label: 'Risk categories' },
-    ],
+      'Faster review, and risk reports that read the same whoever runs them, with an engineer signing off each one.',
   },
   {
     num: '02',
-    client: 'Power Generation - Multi-Site Operations',
-    title: 'Executive Intelligence Platform',
+    client: 'Power generation, across several sites',
+    title: 'One view of operational risk',
     tags: ['Dashboards', 'Data Ops'],
     challenge:
-      'Critical risks buried in emails and spreadsheets across 10+ power stations. No executive line-of-sight, weekly manual reporting cadence.',
+      'Important risks sit in emails and spreadsheets spread across many sites, and executives see them only in a manual weekly report.',
     solution:
-      'Automated parsing of operational comms into a continuously refreshed executive dashboard - with anomaly thresholds and drill-through to source records.',
+      'Operational messages are read automatically into one dashboard that refreshes on its own, flags anything past a set threshold, and links each item to its source record.',
     outcome:
-      'R555K of latent financial risk surfaced within 24 hours of go-live. Manual reporting cycle eliminated.',
-    metrics: [
-      { value: 'R555K', label: 'Risk identified', emphasis: true },
-      { value: '10+', label: 'Sites monitored' },
-      { value: '24h', label: 'Refresh cadence' },
-    ],
+      'Risks reach the people who can act on them sooner, without anyone assembling a report by hand.',
   },
   {
     num: '03',
-    client: 'Industrial Workshop - Repair Operations',
-    title: 'Workshop Automation & Throughput Recovery',
+    client: 'Industrial repair workshop',
+    title: 'Tracking every repair job',
     tags: ['Automation', 'Operations'],
     challenge:
-      'Repair turnaround stretched to a 161-day average. No system of record for completion status; revenue recognition was guesswork.',
+      'Repairs take months, there is no single record of where each job stands, and nobody can say with confidence which work is ready to invoice.',
     solution:
-      'Status-tracking automation with role-based dashboards and overdue-item alerts. Every job carries a provenance trail.',
+      'Each job is tracked from intake to completion, with dashboards for each role and alerts for overdue work. Every change to a job is recorded.',
     outcome:
-      'A 69% overdue rate uncovered and triaged. R280K of at-risk revenue identified for recovery.',
-    metrics: [
-      { value: '69%', label: 'Overdue rate uncovered', emphasis: true },
-      { value: 'R280K', label: 'Revenue at risk surfaced' },
-      { value: '161 days', label: 'Average completion (baseline)' },
-    ],
+      'Overdue jobs become visible early, and the workshop knows which completed work it can bill.',
   },
   {
     num: '04',
-    client: 'Corporate Function - Executive Forum',
-    title: 'Meeting Intelligence & MANCO Automation',
+    client: 'Management committee of an industrial company',
+    title: 'Meeting records and action tracking',
     tags: ['AI', 'Process'],
     challenge:
-      'Documentation of management committee meetings absorbed 40+ hours per cycle, with inconsistent action-tracking and decision audit trails.',
+      'Writing up management committee meetings takes days each cycle, actions are tracked inconsistently, and decisions are hard to trace later.',
     solution:
-      'AI-augmented capture, structured action-item extraction, and an auditable decision register tied to source recordings.',
+      'AI drafts the minutes from the recording, lists each action with its owner, and keeps a decision register that links back to the recording. A person checks the draft before it is shared.',
     outcome:
-      'Documentation time reduced 90%, from a baseline of more than 40 hours per cycle.',
-    metrics: [
-      { value: '90%', label: 'Documentation time saved', emphasis: true },
-      { value: '40h+', label: 'Per-cycle baseline' },
-      { value: '1', label: 'Source-linked decision register' },
-    ],
+      'Minutes in a fraction of the time, and every decision traceable to the meeting where it was made.',
   },
 ]
 
@@ -828,7 +812,7 @@ export const homeSections = [
   { id: 'about', label: 'Who we are' },
   { id: 'integrations', label: 'Designed to connect' },
   { id: 'novaflow', label: 'Flow assets' },
-  { id: 'cases', label: 'Proven outcomes' },
+  { id: 'cases', label: 'Designed examples' },
   { id: 'team', label: 'Our team' },
   { id: 'compliance', label: 'Governance' },
   { id: 'partners', label: 'Partners & associations' },
@@ -924,7 +908,7 @@ export const navLinks: readonly NavLink[] = [
   // NOVAFLOW is deliberately absent while /novaflow is a placeholder. The
   // homepage section is still reachable at #novaflow via the section rail.
   // Restore this entry when the brief is rebuilt - see archive/novaflow-page.
-  { label: 'Case studies', href: '#cases', kind: 'anchor' },
+  { label: 'Examples', href: '#cases', kind: 'anchor' },
   { label: 'Compliance', href: '#compliance', kind: 'anchor' },
   { label: 'Partners & Associations', href: '/partners', kind: 'route' },
 ] as const
