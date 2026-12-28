@@ -61,7 +61,7 @@ export const company = {
 // average, and "R835K+" summed two unrelated engagements into an aggregate no
 // single client experienced. Both were indefensible under scrutiny.
 export const heroStats = [
-  { value: 75, suffix: '–80%', prefix: '', label: 'Less contract review time', detail: 'from 15-20 hours to 3-5 hours per document' },
+  { value: 75, suffix: '–80%', prefix: '', label: 'Less contract review time', detail: 'from 15-20 hours to 3-5 hours per document, measured in a paid client engagement' },
 ] as const
 
 export type ProofPoint = { value: string; label: string; detail: string }
