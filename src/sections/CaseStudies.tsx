@@ -13,7 +13,7 @@ export function CaseStudies() {
           eyebrow={eyebrowFor('cases')}
           title="Anonymised, but"
           italic="real."
-          description="Every case study is a live engagement under NDA. Numbers are direct measurements; client names are withheld. Sectors are accurate."
+          description="Each case study comes from a real engagement under NDA. Numbers are direct measurements; client names are withheld. Sectors are accurate."
         />
 
         <p className="mt-12 border-t border-slate-200 pt-8 text-sm text-charcoal/75">{trackRecordOwner}</p>

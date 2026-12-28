@@ -29,7 +29,7 @@ export function About() {
               className="group flex w-full items-start gap-3 text-left text-body-lg font-medium text-cobalt-600 transition-colors hover:text-cobalt-700 focus-visible:outline-none focus-visible:text-cobalt-700"
             >
               <span className="flex-1">
-                A Johannesburg-based AI and operations-intelligence implementation company,
+                A Johannesburg-based industrial AI product company,
                 building working systems for industrial enterprises of 50 to 500 employees
                 across power generation, heavy engineering, mining services and fabrication.
               </span>

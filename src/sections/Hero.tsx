@@ -8,24 +8,23 @@ import { heroStats } from '@/data/site'
 import { ease, wordReveal } from '@/lib/motion'
 import { PlatformOrbit } from './visuals/PlatformOrbit'
 
-// Hero line, from the Vision statement in Business Plan v3.1 section 2: an
-// industrial sector "where decades of engineering expertise is amplified by
-// intelligent automation". Human first, machine second - that ordering is the
-// positioning, not a stylistic choice.
+// Hero line: the founder's slogan, Hybrid Intelligence, then the problem in
+// plain words. Human first, machine second: the system proposes, people decide.
+// Kept literal (no idioms) so it survives browser translation into Japanese.
 //
 // Chunks are staggered word-by-word by wordReveal. Everything from
 // ACCENT_FROM onward renders as the cobalt tail.
 // Split per word rather than per phrase: each chunk is an inline-block, so
 // multi-word chunks break atomically and strand short words on their own line.
-const headline = ['The', 'next', 'industrial', 'era.', 'Human-led.', 'AI-amplified.']
+const headline = ['Hybrid', 'Intelligence.', 'Keep', 'your', 'plant’s', 'know-how', 'after', 'the', 'experts', 'retire.']
 // Derived, not hardcoded. This marks where the cobalt tail
 // begins, so it is index-coupled to `headline` above: editing the headline
 // used to shift every index and strand the accent on the wrong word without
 // erroring. If the accent word is ever renamed the whole line changes
 // colour, which is loud enough to catch immediately.
-const ACCENT_FROM = headline.findIndex((w) => w.startsWith('Human-led'))
+const ACCENT_FROM = headline.findIndex((w) => w.startsWith('Keep'))
 const sub =
-  'AI, operations intelligence and reliability engineering for the industries that keep countries running - power, mining, heavy engineering and water. Decades of plant expertise, amplified rather than replaced.'
+  'Plants lose what their technicians know each time someone moves on. NOVACORE turns a plant’s records and its technicians’ notes into one cited record that new staff can question. The system proposes; people decide.'
 
 export function Hero() {
   return (
@@ -99,7 +98,7 @@ export function Hero() {
               className="flex flex-wrap items-center gap-3"
             >
               <LinkButton href="#cases" size="lg" withArrow>
-                See proven outcomes
+                See case studies
               </LinkButton>
               <LinkButton href="/platform" variant="ghost" size="lg">
                 Meet NOVACORE

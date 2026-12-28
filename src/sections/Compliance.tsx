@@ -15,7 +15,7 @@ export function Compliance() {
               eyebrow={eyebrowFor('compliance')}
               title="Compliance and"
               italic="data sovereignty."
-              description="POPIA-native by construction, not by retrofit. B-BBEE Level 1 by sworn affidavit. Client data stored in South Africa, with role-based access control and encryption standard across every service boundary."
+              description="POPIA-native by construction, not by retrofit. B-BBEE Level 1 by sworn affidavit. Client data stored in the client’s own country, with role-based access control and encryption standard across every service boundary."
             />
 
             <motion.div

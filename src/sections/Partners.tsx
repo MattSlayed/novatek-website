@@ -13,7 +13,7 @@ export function Partners() {
         <SectionHeader
           eyebrow={eyebrowFor('partners')}
           title="Backed by a small, deliberate network."
-          italic="Not a logo wall."
+          italic="Each chosen for a reason."
           description="Five relationships that extend what NOVATEK can deliver: infrastructure, governance alignment, talent, graph technology and links with Japan - each chosen for a specific reason, not for the badge."
         />
 

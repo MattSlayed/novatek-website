@@ -44,7 +44,7 @@ export const company = {
   registrationNumber: '2025/796748/07',
   registeredAddress: '1038 Highlands Drive, Sagewood Ext 10, Midrand, Gauteng, 1685',
   informationOfficer: 'Matthew Koeberg',
-  tagline: 'Intelligent Solutions',
+  tagline: 'Hybrid Intelligence',
   domain: 'www.novatekllc.co.za',
   url: 'https://www.novatekllc.co.za',
   email: 'info@novatekllc.co.za',
@@ -61,7 +61,7 @@ export const company = {
 // average, and "R835K+" summed two unrelated engagements into an aggregate no
 // single client experienced. Both were indefensible under scrutiny.
 export const heroStats = [
-  { value: 80, suffix: '%', prefix: 'up to ', label: 'Contract review time cut', detail: 'from 15-20 hours to 3-5 hours per document' },
+  { value: 75, suffix: '–80%', prefix: '', label: 'Less contract review time', detail: 'from 15-20 hours to 3-5 hours per document, measured in one client engagement' },
 ] as const
 
 export type ProofPoint = { value: string; label: string; detail: string }
@@ -120,7 +120,7 @@ export const services: Service[] = [
     num: '02',
     title: 'Operations Intelligence',
     description:
-      'Real-time dashboards and decision-support systems that turn operational data into executive insight across multiple sites and business units. We baseline the process first, intervene where the waste actually is, and measure the delta.',
+      'Real-time dashboards and decision-support systems that turn operational data into executive insight across multiple sites and business units. We measure the process first, fix the step that wastes the most time, and measure the result.',
     icon: LineChart,
     bullets: ['Multi-site monitoring', 'Baseline and KPI definition', 'Measured improvement cycles'],
   },
@@ -128,7 +128,7 @@ export const services: Service[] = [
     num: '03',
     title: 'Data Analytics',
     description:
-      'End-to-end data pipelines, ETL and Power BI reporting that turn raw operational data into validated, auditable business intelligence. We treat data as evidence, not dashboards as theatre. Every metric carries provenance.',
+      'End-to-end data pipelines, ETL and Power BI reporting that turn raw operational data into validated, auditable business intelligence. Every number we report shows where it came from.',
     icon: Database,
     bullets: ['Pipeline architecture', 'Power BI semantic models', 'Provenance-traced reporting'],
   },
@@ -163,7 +163,7 @@ export const services: Service[] = [
 // v3.1 - built and runnable, the reader can drive it, but over a synthetic
 // scene. It sits between a claim and a production deployment.
 export type PlatformMaturity =
-  | 'In client delivery'
+  | 'Used in a paid engagement'
   | 'Demonstrable · synthetic plant, real enforcement'
   | 'Designed · funded by this round'
   | 'Specified · not yet built'
@@ -333,12 +333,12 @@ export const platform = {
 }
 
 // Business Plan v3.1 section 3.3. Deliberately NOT a surface on the platform.
-// It is the portfolio's single strongest measured outcome and the only thing
-// currently being paid for, and folding it into the platform would dilute both
+// It is the portfolio's single strongest measured outcome and the one product a
+// client has paid for, and folding it into the platform would dilute both
 // the platform story and the proof.
 export const contractAnalyst = {
   name: 'AI Contract Analyst',
-  maturity: 'In client delivery' as PlatformMaturity,
+  maturity: 'Used in a paid engagement' as PlatformMaturity,
   lede:
     'Productised NEC contract review, and the portfolio’s single strongest measured outcome.',
   description:
@@ -392,9 +392,9 @@ export const novaflow = {
   lockup: 'NOVAFLOW by NOVATEK',
   byline: 'Intelligent Solutions for Flow Assets',
   summary:
-    'Our software is only as defensible as the industrial record it is correct about, and that record cannot be licensed, bought or scraped. It is earned in the workshop. NOVAFLOW is the flow-assets division that earns it: brand-agnostic service, repair, reliability and spares for pumps and valves, with NOVATEK’s intelligence layer built in.',
+    'Our software is only as defensible as the industrial record it is correct about, and that record cannot be licensed, bought or scraped. It comes from repair and maintenance work on real equipment. NOVAFLOW is the field division that gathers it: brand-agnostic service, repair, reliability and spares for pumps and valves, with NOVATEK’s intelligence layer built in.',
   lede:
-    'NOVAFLOW is NOVATEK’s flow-assets division: service, repair, reliability and spares for pumps and valves, with an agentic AI layer built in. It pairs the more than 45 years of hands-on rotating-equipment experience of Joseph Koeberg, our senior domain adviser, with the AI, digital-twin and operations-intelligence platforms NOVATEK already runs in production.',
+    'NOVAFLOW is NOVATEK’s flow-assets division: service, repair, reliability and spares for pumps and valves, with an agentic AI layer built in. It pairs the more than 45 years of hands-on rotating-equipment experience of Joseph Koeberg, our senior domain adviser, with NOVACORE, the platform NOVATEK is building.',
   tags: ['B-BBEE Level 1', 'Service and reliability led', 'Mining · Power · Water', 'SA and SADC'],
   structure: [
     'An internal division of NOVATEK, not a separate company and not a joint venture.',
@@ -550,7 +550,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     num: '02',
-    client: 'National Power Utility - Multi-Site Operations',
+    client: 'Power Generation - Multi-Site Operations',
     title: 'Executive Intelligence Platform',
     tags: ['Dashboards', 'Data Ops'],
     challenge:
@@ -592,7 +592,7 @@ export const caseStudies: CaseStudy[] = [
     solution:
       'AI-augmented capture, structured action-item extraction, and an auditable decision register tied to source recordings.',
     outcome:
-      'Documentation time reduced 90%. Action-item compliance materially improved.',
+      'Documentation time reduced 90%, from a baseline of more than 40 hours per cycle.',
     metrics: [
       { value: '90%', label: 'Documentation time saved', emphasis: true },
       { value: '40h+', label: 'Per-cycle baseline' },
@@ -685,7 +685,7 @@ export const platformCapabilities: PlatformCapability[] = [
     num: '08',
     title: 'Load-shedding-resilient',
     description:
-      'Hot subgraph cache + degraded-mode agents are operating assumptions, not features. Reads survive Stage 4–6; writes block until sources are reachable.',
+      'Hot subgraph cache + degraded-mode agents are operating assumptions, not features. Designed so reads keep working through Stage 4–6 load-shedding, and writes wait until sources are reachable.',
     icon: Compass,
   },
 ]
@@ -724,7 +724,7 @@ export type TeamMember = {
 export const team: readonly TeamMember[] = [
   {
     name: 'Matthew Koeberg',
-    role: 'Founder & Managing Director',
+    role: 'Founder & Chief Executive Officer',
     group: 'Executive',
     capabilities: ['Agent architecture', 'NEC contracts', 'Process design'],
     note: 'Architected and built the platform, and led the anchor engagement with subcontracted delivery support.',
@@ -795,7 +795,7 @@ export const governancePillars = [
   {
     title: 'In-country storage',
     description:
-      'Client data is stored in South Africa, on in-country infrastructure.',
+      'Client data is stored in the client’s own country, on in-country infrastructure.',
     icon: MapPin,
   },
   {
@@ -830,7 +830,7 @@ export const governancePillars = [
 // are derived from this array, so a mismatch numbers the page out of sequence.
 export const homeSections = [
   { id: 'platforms', label: 'What we build' },
-  { id: 'contract-analyst', label: 'In client delivery' },
+  { id: 'contract-analyst', label: 'Our first product' },
   { id: 'services', label: 'What we do' },
   { id: 'about', label: 'Who we are' },
   { id: 'integrations', label: 'Designed to connect' },
@@ -948,7 +948,7 @@ export const tickerKeywords = [
   'Data residency by jurisdiction',
   'B-BBEE Level 1',
   'Local content compliance',
-  'ISO 9001:2026 ready',
+  'Built for ISO 9001 clause 7.1.6',
   'NOVACORE',
   'Plant digital twin',
   'NOVAFLOW',
@@ -1031,10 +1031,10 @@ export const partners: Partner[] = [
   {
     slug: 'liquidc2',
     name: 'LiquidC2',
-    category: 'Strategic channel partner',
-    summary: 'Cloud and cyber-security infrastructure across Africa, from a Cassava Technologies business.',
+    category: 'Falcon programme',
+    summary: 'NOVATEK takes part in the Falcon programme run by LiquidC2, a Cassava Technologies business.',
     description:
-      'LiquidC2 is Cassava Technologies’ cloud and cyber-security arm, operating Africa’s first Google Cloud Partner Experience Centre in Johannesburg. The strategic channel relationship gives NOVATEK engagements a route to enterprise-grade hosting, network and security infrastructure without carrying that build-out in-house - consistent with our own commitment to jurisdiction-appropriate data residency.',
+      'LiquidC2 is Cassava Technologies’ cloud and cyber-security arm, operating Africa’s first Google Cloud Partner Experience Centre in Johannesburg. NOVATEK takes part in LiquidC2’s Falcon programme for AI companies.',
     href: 'https://liquidc2.com/',
     icon: Handshake,
     logo: '/logos/liquidc2.svg',
@@ -1053,10 +1053,10 @@ export const partners: Partner[] = [
   {
     slug: 'wits-crucible',
     name: 'Wits Crucible',
-    category: 'Talent & innovation partner',
-    summary: 'Graduate pipeline from the University of the Witwatersrand’s Centre for Entrepreneurship.',
+    category: 'Founder programme',
+    summary: 'The University of the Witwatersrand’s Centre for Entrepreneurship.',
     description:
-      'Wits Crucible Centre for Entrepreneurship, based at 47 Main Street in Johannesburg’s CBD, turns university research into market-ready ventures and trains the next generation of technology-enabled entrepreneurs. It feeds NOVATEK’s junior-engineering bench, letting delivery capacity scale with engagement demand without the overhead of a large permanent team.',
+      'Wits Crucible Centre for Entrepreneurship, based at 47 Main Street in Johannesburg’s CBD, turns university research into market-ready ventures and trains technology-enabled entrepreneurs. NOVATEK’s founder completed its Entrepreneurship Capability Development Programme and is in its Incubation Residency.',
     href: 'https://witscrucible.org/',
     icon: GraduationCap,
     logo: '/logos/wits-crucible.png',

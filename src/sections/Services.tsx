@@ -10,9 +10,9 @@ export function Services() {
       <Container size="wide">
         <SectionHeader
           eyebrow={eyebrowFor('services')}
-          title="Six disciplines."
-          italic="One integrated approach."
-          description="Every engagement starts with the same question. What does Defensible look like for this client, this industry, this constraint set? Then we baseline the process, intervene where the waste is, and measure the delta. Improvement you can evidence, not assert."
+          title="How we deliver the product."
+          italic="Six disciplines."
+          description="NOVACORE and the AI Contract Analyst are delivered through these six disciplines. Every engagement starts with the same question: what result could we prove for this client, in this industry, under these constraints? Then we measure the process, fix the step that wastes the most time, and measure the result."
         />
 
         <div className="mt-12">
