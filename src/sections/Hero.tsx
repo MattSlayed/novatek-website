@@ -8,23 +8,23 @@ import { heroStats } from '@/data/site'
 import { ease, wordReveal } from '@/lib/motion'
 import { PlatformOrbit } from './visuals/PlatformOrbit'
 
-// Hero line: the founder's slogan, Hybrid Intelligence, then the problem in
-// plain words. Human first, machine second: the system proposes, people decide.
-// Kept literal (no idioms) so it survives browser translation into Japanese.
+// Hero line, from the Vision statement in Business Plan v3.1 section 2, kept at
+// the founder's request (28 Dec 2026). The sub-line opens his manifesto, which
+// names the era: Hybrid Intelligence. Human first, machine second.
 //
 // Chunks are staggered word-by-word by wordReveal. Everything from
 // ACCENT_FROM onward renders as the cobalt tail.
 // Split per word rather than per phrase: each chunk is an inline-block, so
 // multi-word chunks break atomically and strand short words on their own line.
-const headline = ['Hybrid', 'Intelligence.', 'Keep', 'your', 'plant’s', 'know-how', 'after', 'the', 'experts', 'retire.']
+const headline = ['The', 'next', 'industrial', 'era.', 'Human-led.', 'AI-amplified.']
 // Derived, not hardcoded. This marks where the cobalt tail
 // begins, so it is index-coupled to `headline` above: editing the headline
 // used to shift every index and strand the accent on the wrong word without
 // erroring. If the accent word is ever renamed the whole line changes
 // colour, which is loud enough to catch immediately.
-const ACCENT_FROM = headline.findIndex((w) => w.startsWith('Keep'))
+const ACCENT_FROM = headline.findIndex((w) => w.startsWith('Human-led'))
 const sub =
-  'Plants lose what their technicians know each time someone moves on. NOVACORE turns a plant’s records and its technicians’ notes into one cited record that new staff can question. The system proposes; people decide.'
+  'Each industrial era has been defined by a machine. The next one should be defined by people and machines thinking together: Hybrid Intelligence. NOVACORE keeps what a plant’s technicians know beside its records, so new staff can question it and an engineer confirms every entry.'
 
 export function Hero() {
   return (
@@ -102,6 +102,10 @@ export function Hero() {
               </LinkButton>
               <LinkButton href="/platform" variant="ghost" size="lg">
                 Meet NOVACORE
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </LinkButton>
+              <LinkButton href="/manifesto" variant="ghost" size="lg">
+                Read our manifesto
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
             </motion.div>

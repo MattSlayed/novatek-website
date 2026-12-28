@@ -19,7 +19,7 @@ export function Home() {
   return (
     <>
       <Seo
-        title="NOVATEK | Hybrid Intelligence for industrial plants, South Africa"
+        title="NOVATEK | The next industrial era. Hybrid Intelligence, from South Africa"
         description="Operations intelligence for mid-market industrial enterprises in regulated, resource-driven economies: power generation, heavy engineering, mining services and fabrication. Based in Johannesburg. POPIA-native, B-BBEE Level 1."
         path="/"
       />

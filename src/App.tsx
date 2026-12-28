@@ -9,6 +9,7 @@ import { PartnersPage } from './pages/PartnersPage'
 import { TermsPage } from './pages/TermsPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { PaiaPage } from './pages/PaiaPage'
+import { ManifestoPage } from './pages/ManifestoPage'
 import { NotFound } from './pages/NotFound'
 
 function ScrollToTopOnRouteChange() {
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/platform" element={<PlatformPage />} />
           <Route path="/novaflow" element={<NovaflowPage />} />
           <Route path="/partners" element={<PartnersPage />} />
+          <Route path="/manifesto" element={<ManifestoPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/paia" element={<PaiaPage />} />

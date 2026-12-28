@@ -1076,3 +1076,72 @@ export const partners: Partner[] = [
   },
 ]
 
+
+// The founder's manifesto, from his draft of 20 Dec 2026 ("Hybrid Intelligence:
+// NOVATEK manifesto"), added at his request on 28 Dec 2026. Keep the wording
+// his: edit it only from his own changes to that draft.
+export const manifesto = {
+  title: 'Hybrid Intelligence',
+  opening:
+    'Each industrial era has been defined by a machine: steam, electricity, the computer, the connected sensor. The next one should be defined by people and machines thinking together. We call it Hybrid Intelligence.',
+  sections: [
+    {
+      heading: 'AI reads the records, people know the plant',
+      paragraphs: [
+        'AI can read every manual, drawing, PDF and data log a plant has ever produced. It will still never know the plant the way its people do: which pump runs hot in summer and why, which drawing no longer matches what was built, what was tried the last time this fault came up. That context lives with your most experienced artisans and engineers, and it is rarely written down. When those people retire or move on, it leaves with them.',
+        'AI without that context can be confident and wrong, and in a water treatment works or a power station, a confident wrong answer is a safety risk. So the work that matters most is capturing what senior artisans know while they are still here to share it, and keeping it beside the plant’s records. Industry does not need AI that replaces judgment. It needs AI that learns from the people who have it.',
+        'A digital twin shows the state of the plant. A knowledge twin keeps what its people know about it.',
+      ],
+    },
+    {
+      heading: 'People lead, machines remember',
+      paragraphs: [
+        'Hybrid Intelligence means people decide what is true, and machines keep it, connect it and make it easy to find. Every record should have a person who confirmed it and a source it came from. When the machine is unsure, it should say so.',
+      ],
+    },
+    {
+      heading: 'Sharper together',
+      paragraphs: [
+        'Hybrid Intelligence is not a person checking a machine’s work, or a machine following a person’s orders. It is what happens when the two think together. An engineer asks a question, the AI brings back what the plant’s records and past colleagues knew, and the engineer sees further than either could alone. Each answer the engineer confirms makes the next one better, so the person grows sharper and so does the system.',
+        'The goal is that a technician in their first year works with the knowledge of the whole plant behind them, and an expert spends their time on judgment instead of searching.',
+      ],
+    },
+    {
+      heading: 'Agents carry the load, people carry the judgment',
+      paragraphs: [
+        'Much of an artisan’s day goes to work that is not the craft: taking readings, filling in job cards, finding old records and writing reports. AI agents should do that work. They gather what is needed before the job, record what happened after it, and turn it into knowledge the next person can use.',
+        'The craft stays with people. No agent strips a pump, hears a bearing going or decides whether a plant is safe to restart. When agents take the legwork, artisans get their time back for the work only they can do.',
+      ],
+    },
+  ],
+  beliefsHeading: 'What we believe',
+  beliefs: [
+    'Knowledge belongs to the plant and the people who built it, not to a software vendor.',
+    'Every answer must show where it came from.',
+    'An engineer confirms a record before it becomes the record.',
+    'Data stays under the law of the country it came from. In South Africa, that means POPIA and local hosting.',
+    'Technology should create skilled work, not remove it. A new technician should learn in months what used to take years.',
+    'Industrial AI must earn trust on site before it asks for trust in the boardroom.',
+  ],
+  closing: [
+    {
+      heading: 'Why we start in South Africa',
+      paragraphs: [
+        'Much of South Africa’s water, power and mining infrastructure depends on skilled people whose knowledge has never been written down, and on a new generation that needs a faster way to learn it. We build here because the problem is real here, and a solution that works here can work in any plant that faces the same problem.',
+      ],
+    },
+    {
+      heading: 'What we are building',
+      paragraphs: [
+        'NOVACORE is our first answer. It captures what operators and engineers know about their site, links it to the plant’s own records, and has an engineer confirm each entry. It is in development, and we will show it working before we claim that it works.',
+      ],
+    },
+    {
+      heading: 'The era ahead',
+      paragraphs: [
+        'The next industrial era will not be won by whoever has the most data or the biggest model. It will be won by whoever helps their people think better with AI, and keeps what those people know. That is Hybrid Intelligence.',
+      ],
+    },
+  ],
+  signature: { name: 'Matthew Koeberg', role: 'Founder and Chief Executive Officer, NOVATEK' },
+} as const

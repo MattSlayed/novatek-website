@@ -75,6 +75,14 @@ export function Footer() {
                   NOVACORE, the platform
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/manifesto"
+                  className="text-white/80 hover:text-cobalt-400 transition-colors"
+                >
+                  Our manifesto
+                </Link>
+              </li>
             </ul>
           </div>
 
