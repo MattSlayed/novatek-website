@@ -1078,8 +1078,10 @@ export const partners: Partner[] = [
 
 
 // The founder's manifesto, from his draft of 20 Dec 2026 ("Hybrid Intelligence:
-// NOVATEK manifesto"), added at his request on 28 Dec 2026. Keep the wording
-// his: edit it only from his own changes to that draft.
+// NOVATEK manifesto"), added at his request on 28 Dec 2026. The section
+// "Kaizen for the age of AI" was added the same day at his request, after the
+// Asian Productivity Organization's idea of digital kaizen. Edit it only from
+// his own changes.
 export const manifesto = {
   title: 'Hybrid Intelligence',
   opening:
@@ -1104,6 +1106,14 @@ export const manifesto = {
       paragraphs: [
         'Hybrid Intelligence is not a person checking a machine’s work, or a machine following a person’s orders. It is what happens when the two think together. An engineer asks a question, the AI brings back what the plant’s records and past colleagues knew, and the engineer sees further than either could alone. Each answer the engineer confirms makes the next one better, so the person grows sharper and so does the system.',
         'The goal is that a technician in their first year works with the knowledge of the whole plant behind them, and an expert spends their time on judgment instead of searching.',
+      ],
+    },
+    {
+      heading: 'Kaizen for the age of AI',
+      paragraphs: [
+        'In Japan, kaizen means continuous improvement led by the people who do the work. Digital kaizen adds sensors, data and AI to that practice, without replacing the people in it. We hold to the same idea.',
+        'Automation and human thinking make each other stronger. Automation takes the repetitive work and measures everything, so people can see what is really happening on the plant. People bring the judgment and turn what they see into a better way of working. Each improvement they confirm is kept, so the next shift starts from a higher point.',
+        'That is the synergy at the heart of Hybrid Intelligence: machines that measure and remember, people who think and decide, and a plant that gets a little better every day.',
       ],
     },
     {
