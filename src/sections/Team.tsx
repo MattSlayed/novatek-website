@@ -49,7 +49,7 @@ export function Team() {
           eyebrow={eyebrowFor('team')}
           title="A small, deliberate team."
           italic="named, and accountable."
-          description="Six people, an executive line, an advisory bench and delivery. Engagements are scoped to the capability the work needs, not to a headcount."
+          description="A founder-led team with an advisory bench and delivery support. Engagements are scoped to the capability the work needs, not to a headcount."
         />
 
         <motion.div

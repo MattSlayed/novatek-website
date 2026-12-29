@@ -42,7 +42,9 @@ export const company = {
   name: 'NOVATEK',
   legalName: 'NOVATEK LLC (Pty) Ltd',
   registrationNumber: '2025/796748/07',
-  tagline: 'Intelligent Solutions',
+  registeredAddress: '1038 Highlands Drive, Sagewood Ext 10, Midrand, Gauteng, 1685',
+  informationOfficer: 'Matthew Koeberg',
+  tagline: 'Hybrid Intelligence',
   domain: 'www.novatekllc.co.za',
   url: 'https://www.novatekllc.co.za',
   email: 'info@novatekllc.co.za',
@@ -59,7 +61,7 @@ export const company = {
 // average, and "R835K+" summed two unrelated engagements into an aggregate no
 // single client experienced. Both were indefensible under scrutiny.
 export const heroStats = [
-  { value: 80, suffix: '%', prefix: 'up to ', label: 'Contract review time cut', detail: 'from 15-20 hours to 3-5 hours per document' },
+  { value: 75, suffix: '–80%', prefix: '', label: 'Less contract review time', detail: 'from 15-20 hours to 3-5 hours per document, measured in a paid client engagement' },
 ] as const
 
 export type ProofPoint = { value: string; label: string; detail: string }
@@ -118,7 +120,7 @@ export const services: Service[] = [
     num: '02',
     title: 'Operations Intelligence',
     description:
-      'Real-time dashboards and decision-support systems that turn operational data into executive insight across multiple sites and business units. We baseline the process first, intervene where the waste actually is, and measure the delta.',
+      'Real-time dashboards and decision-support systems that turn operational data into executive insight across multiple sites and business units. We measure the process first, fix the step that wastes the most time, and measure the result.',
     icon: LineChart,
     bullets: ['Multi-site monitoring', 'Baseline and KPI definition', 'Measured improvement cycles'],
   },
@@ -126,7 +128,7 @@ export const services: Service[] = [
     num: '03',
     title: 'Data Analytics',
     description:
-      'End-to-end data pipelines, ETL and Power BI reporting that turn raw operational data into validated, auditable business intelligence. We treat data as evidence, not dashboards as theatre. Every metric carries provenance.',
+      'End-to-end data pipelines, ETL and Power BI reporting that turn raw operational data into validated, auditable business intelligence. Every number we report shows where it came from.',
     icon: Database,
     bullets: ['Pipeline architecture', 'Power BI semantic models', 'Provenance-traced reporting'],
   },
@@ -161,7 +163,7 @@ export const services: Service[] = [
 // v3.1 - built and runnable, the reader can drive it, but over a synthetic
 // scene. It sits between a claim and a production deployment.
 export type PlatformMaturity =
-  | 'In client delivery'
+  | 'Used in a paid engagement'
   | 'Demonstrable · synthetic plant, real enforcement'
   | 'Designed · funded by this round'
   | 'Specified · not yet built'
@@ -331,12 +333,12 @@ export const platform = {
 }
 
 // Business Plan v3.1 section 3.3. Deliberately NOT a surface on the platform.
-// It is the portfolio's single strongest measured outcome and the only thing
-// currently being paid for, and folding it into the platform would dilute both
+// It is the portfolio's single strongest measured outcome and the one product a
+// client has paid for, and folding it into the platform would dilute both
 // the platform story and the proof.
 export const contractAnalyst = {
   name: 'AI Contract Analyst',
-  maturity: 'In client delivery' as PlatformMaturity,
+  maturity: 'Used in a paid engagement' as PlatformMaturity,
   lede:
     'Productised NEC contract review, and the portfolio’s single strongest measured outcome.',
   description:
@@ -390,9 +392,9 @@ export const novaflow = {
   lockup: 'NOVAFLOW by NOVATEK',
   byline: 'Intelligent Solutions for Flow Assets',
   summary:
-    'Our software is only as defensible as the industrial record it is correct about, and that record cannot be licensed, bought or scraped. It is earned in the workshop. NOVAFLOW is the flow-assets division that earns it: brand-agnostic service, repair, reliability and spares for pumps and valves, with NOVATEK’s intelligence layer built in.',
+    'Our software is only as defensible as the industrial record it is correct about, and that record cannot be licensed, bought or scraped. It comes from repair and maintenance work on real equipment. NOVAFLOW is the field division that gathers it: brand-agnostic service, repair, reliability and spares for pumps and valves, with NOVATEK’s intelligence layer built in.',
   lede:
-    'NOVAFLOW is NOVATEK’s flow-assets division: service, repair, reliability and spares for pumps and valves, with an agentic AI layer built in. It pairs the more than 45 years of hands-on rotating-equipment experience of Joseph Koeberg, our senior domain adviser, with the AI, digital-twin and operations-intelligence platforms NOVATEK already runs in production.',
+    'NOVAFLOW is NOVATEK’s flow-assets division: service, repair, reliability and spares for pumps and valves, with an agentic AI layer built in. It pairs the more than 45 years of hands-on rotating-equipment experience of Joseph Koeberg, our senior domain adviser, with NOVACORE, the platform NOVATEK is building.',
   tags: ['B-BBEE Level 1', 'Service and reliability led', 'Mining · Power · Water', 'SA and SADC'],
   structure: [
     'An internal division of NOVATEK, not a separate company and not a joint venture.',
@@ -466,7 +468,6 @@ export const novaflow = {
       region: 'SADC',
       points: [
         'South Africa exported roughly US$433m of pumps and US$185m of valves into the region in 2024, led by the DRC, Zambia, Namibia, Mozambique and Botswana.',
-        'An existing Botswana engagement gives NOVATEK a live regional foothold.',
         'The discipline is explicit and does not change with scale: project by project, follow the customer, no branch build-out and no stocking.',
       ],
     },
@@ -518,85 +519,69 @@ export const novaflow = {
   ],
 } as const
 
+// Designed examples, not client results: the founder confirmed on 28 Dec 2026
+// that these four were designed. They carry no measured figures, and the
+// section says so in plain words. Do not add numbers back unless they come
+// from a real, delivered engagement.
 export type CaseStudy = {
   num: string
+  /** The setting the example is designed for. */
   client: string
   title: string
   tags: string[]
   challenge: string
   solution: string
   outcome: string
-  metrics: { value: string; label: string; emphasis?: boolean }[]
 }
 
 export const caseStudies: CaseStudy[] = [
   {
     num: '01',
-    client: 'Engineering Services Firm - NEC Contract Environment',
-    title: 'AI-Powered Contract Analysis Assembly Line',
+    client: 'Engineering services firm working under NEC contracts',
+    title: 'AI-assisted contract review',
     tags: ['AI', 'Document Analysis', 'Risk'],
     challenge:
-      'Manual review of NEC-standard agreements consumed 15–20 hours per document, creating procurement bottlenecks and inconsistent risk classification.',
+      'Reviewing each NEC contract by hand takes many hours, slows procurement down, and different reviewers classify the same risk in different ways.',
     solution:
-      'A modular AI assembly line with 100+ pre-built clause modules, structured extraction, and an 8-category risk taxonomy - every output traceable to source.',
+      'A set of pre-built clause modules extracts the key terms and sorts each risk into one of eight defined categories. Every finding points back to the clause it came from.',
     outcome:
-      'Review time reduced 75–80%. Consistent, audit-ready risk reports delivered in 3–5 hours.',
-    metrics: [
-      { value: '75–80%', label: 'Time reduction', emphasis: true },
-      { value: '100+', label: 'Pre-built modules' },
-      { value: '8', label: 'Risk categories' },
-    ],
+      'Faster review, and risk reports that read the same whoever runs them, with an engineer signing off each one.',
   },
   {
     num: '02',
-    client: 'National Power Utility - Multi-Site Operations',
-    title: 'Executive Intelligence Platform',
+    client: 'Power generation, across several sites',
+    title: 'One view of operational risk',
     tags: ['Dashboards', 'Data Ops'],
     challenge:
-      'Critical risks buried in emails and spreadsheets across 10+ power stations. No executive line-of-sight, weekly manual reporting cadence.',
+      'Important risks sit in emails and spreadsheets spread across many sites, and executives see them only in a manual weekly report.',
     solution:
-      'Automated parsing of operational comms into a continuously refreshed executive dashboard - with anomaly thresholds and drill-through to source records.',
+      'Operational messages are read automatically into one dashboard that refreshes on its own, flags anything past a set threshold, and links each item to its source record.',
     outcome:
-      'R555K of latent financial risk surfaced within 24 hours of go-live. Manual reporting cycle eliminated.',
-    metrics: [
-      { value: 'R555K', label: 'Risk identified', emphasis: true },
-      { value: '10+', label: 'Sites monitored' },
-      { value: '24h', label: 'Refresh cadence' },
-    ],
+      'Risks reach the people who can act on them sooner, without anyone assembling a report by hand.',
   },
   {
     num: '03',
-    client: 'Industrial Workshop - Repair Operations',
-    title: 'Workshop Automation & Throughput Recovery',
+    client: 'Industrial repair workshop',
+    title: 'Tracking every repair job',
     tags: ['Automation', 'Operations'],
     challenge:
-      'Repair turnaround stretched to a 161-day average. No system of record for completion status; revenue recognition was guesswork.',
+      'Repairs take months, there is no single record of where each job stands, and nobody can say with confidence which work is ready to invoice.',
     solution:
-      'Status-tracking automation with role-based dashboards and overdue-item alerts. Every job carries a provenance trail.',
+      'Each job is tracked from intake to completion, with dashboards for each role and alerts for overdue work. Every change to a job is recorded.',
     outcome:
-      'A 69% overdue rate uncovered and triaged. R280K of at-risk revenue identified for recovery.',
-    metrics: [
-      { value: '69%', label: 'Overdue rate uncovered', emphasis: true },
-      { value: 'R280K', label: 'Revenue at risk surfaced' },
-      { value: '161 days', label: 'Average completion (baseline)' },
-    ],
+      'Overdue jobs become visible early, and the workshop knows which completed work it can bill.',
   },
   {
     num: '04',
-    client: 'Corporate Function - Executive Forum',
-    title: 'Meeting Intelligence & MANCO Automation',
+    client: 'Management committee of an industrial company',
+    title: 'Meeting records and action tracking',
     tags: ['AI', 'Process'],
     challenge:
-      'Documentation of management committee meetings absorbed 40+ hours per cycle, with inconsistent action-tracking and decision audit trails.',
+      'Writing up management committee meetings takes days each cycle, actions are tracked inconsistently, and decisions are hard to trace later.',
     solution:
-      'AI-augmented capture, structured action-item extraction, and an auditable decision register tied to source recordings.',
+      'AI drafts the minutes from the recording, lists each action with its owner, and keeps a decision register that links back to the recording. A person checks the draft before it is shared.',
     outcome:
-      'Documentation time reduced 90%. Action-item compliance materially improved.',
-    metrics: [
-      { value: '90%', label: 'Documentation time saved', emphasis: true },
-      { value: '40h+', label: 'Per-cycle baseline' },
-      { value: '1', label: 'Source-linked decision register' },
-    ],
+      'Minutes in a fraction of the time, and every decision traceable to the meeting where it was made.',
   },
 ]
 
@@ -684,7 +669,7 @@ export const platformCapabilities: PlatformCapability[] = [
     num: '08',
     title: 'Load-shedding-resilient',
     description:
-      'Hot subgraph cache + degraded-mode agents are operating assumptions, not features. Reads survive Stage 4–6; writes block until sources are reachable.',
+      'Hot subgraph cache + degraded-mode agents are operating assumptions, not features. Designed so reads keep working through Stage 4–6 load-shedding, and writes wait until sources are reachable.',
     icon: Compass,
   },
 ]
@@ -723,17 +708,10 @@ export type TeamMember = {
 export const team: readonly TeamMember[] = [
   {
     name: 'Matthew Koeberg',
-    role: 'Founder & Managing Director',
+    role: 'Founder & Chief Executive Officer',
     group: 'Executive',
     capabilities: ['Agent architecture', 'NEC contracts', 'Process design'],
     note: 'Architected and built the platform, and led the anchor engagement with subcontracted delivery support.',
-  },
-  {
-    name: 'Lungile Mginqi',
-    role: 'Strategy & Governance',
-    group: 'Advisory',
-    capabilities: ['Enterprise IT governance', 'Group CIO'],
-    note: 'Former Group CIO of a JSE-listed energy and chemicals major: more than 30,000 employees across 33 countries. Twelve years at Accenture.',
   },
   {
     name: 'Joseph Koeberg',
@@ -758,10 +736,10 @@ export const team: readonly TeamMember[] = [
   },
   {
     name: 'Joshua Koeberg',
-    role: 'Contract Supervisor',
+    role: 'Contracts Manager',
     group: 'Delivery',
     capabilities: ['Contract execution', 'Compliance oversight'],
-    note: 'Contract execution and compliance oversight across active NEC engagements.',
+    note: 'Manages contract execution and compliance on NEC contracts.',
   },
 ] as const
 
@@ -794,7 +772,7 @@ export const governancePillars = [
   {
     title: 'In-country storage',
     description:
-      'Client data is stored in South Africa, on in-country infrastructure.',
+      'Client data is stored in the client’s own country, on in-country infrastructure.',
     icon: MapPin,
   },
   {
@@ -829,12 +807,12 @@ export const governancePillars = [
 // are derived from this array, so a mismatch numbers the page out of sequence.
 export const homeSections = [
   { id: 'platforms', label: 'What we build' },
-  { id: 'contract-analyst', label: 'In client delivery' },
+  { id: 'contract-analyst', label: 'Our first product' },
   { id: 'services', label: 'What we do' },
   { id: 'about', label: 'Who we are' },
-  { id: 'integrations', label: 'Built on what you have' },
+  { id: 'integrations', label: 'Designed to connect' },
   { id: 'novaflow', label: 'Flow assets' },
-  { id: 'cases', label: 'Proven outcomes' },
+  { id: 'cases', label: 'Designed examples' },
   { id: 'team', label: 'Our team' },
   { id: 'compliance', label: 'Governance' },
   { id: 'partners', label: 'Partners & associations' },
@@ -894,7 +872,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Who does NOVATEK serve?',
-    a: 'Industrial enterprises of roughly 50 to 500 employees with small in-house IT teams: valves, pumps, fabrication, mining services and construction, plus power generation and energy-transition work. Cross-border delivery is proven rather than theoretical, from an active Botswana engagement, and the architecture is per-jurisdiction by design, so the same system fits any market that governs where its data lives and how much of its content must be local. We also serve B-BBEE-conscious procurement across government, SOEs and large enterprise.',
+    a: 'Industrial enterprises of roughly 50 to 500 employees with small in-house IT teams: valves, pumps, fabrication, mining services and construction, plus power generation and energy-transition work. The architecture is per-jurisdiction by design, so the same system fits any market that governs where its data lives and how much of its content must be local. We also serve B-BBEE-conscious procurement across government, SOEs and large enterprise.',
   },
   {
     q: 'Where is our data stored, and does any of it leave the country?',
@@ -930,7 +908,7 @@ export const navLinks: readonly NavLink[] = [
   // NOVAFLOW is deliberately absent while /novaflow is a placeholder. The
   // homepage section is still reachable at #novaflow via the section rail.
   // Restore this entry when the brief is rebuilt - see archive/novaflow-page.
-  { label: 'Case studies', href: '#cases', kind: 'anchor' },
+  { label: 'Examples', href: '#cases', kind: 'anchor' },
   { label: 'Compliance', href: '#compliance', kind: 'anchor' },
   { label: 'Partners & Associations', href: '/partners', kind: 'route' },
 ] as const
@@ -947,7 +925,7 @@ export const tickerKeywords = [
   'Data residency by jurisdiction',
   'B-BBEE Level 1',
   'Local content compliance',
-  'ISO 9001:2026 ready',
+  'Built for ISO 9001 clause 7.1.6',
   'NOVACORE',
   'Plant digital twin',
   'NOVAFLOW',
@@ -1030,10 +1008,10 @@ export const partners: Partner[] = [
   {
     slug: 'liquidc2',
     name: 'LiquidC2',
-    category: 'Strategic channel partner',
-    summary: 'Cloud and cyber-security infrastructure across Africa, from a Cassava Technologies business.',
+    category: 'Falcon programme',
+    summary: 'NOVATEK takes part in the Falcon programme run by LiquidC2, a Cassava Technologies business.',
     description:
-      'LiquidC2 is Cassava Technologies’ cloud and cyber-security arm, operating Africa’s first Google Cloud Partner Experience Centre in Johannesburg. The strategic channel relationship gives NOVATEK engagements a route to enterprise-grade hosting, network and security infrastructure without carrying that build-out in-house - consistent with our own commitment to jurisdiction-appropriate data residency.',
+      'LiquidC2 is Cassava Technologies’ cloud and cyber-security arm, operating Africa’s first Google Cloud Partner Experience Centre in Johannesburg. NOVATEK takes part in LiquidC2’s Falcon programme for AI companies.',
     href: 'https://liquidc2.com/',
     icon: Handshake,
     logo: '/logos/liquidc2.svg',
@@ -1052,13 +1030,112 @@ export const partners: Partner[] = [
   {
     slug: 'wits-crucible',
     name: 'Wits Crucible',
-    category: 'Talent & innovation partner',
-    summary: 'Graduate pipeline from the University of the Witwatersrand’s Centre for Entrepreneurship.',
+    category: 'Founder programme',
+    summary: 'The University of the Witwatersrand’s Centre for Entrepreneurship.',
     description:
-      'Wits Crucible Centre for Entrepreneurship, based at 47 Main Street in Johannesburg’s CBD, turns university research into market-ready ventures and trains the next generation of technology-enabled entrepreneurs. It feeds NOVATEK’s junior-engineering bench, letting delivery capacity scale with engagement demand without the overhead of a large permanent team.',
+      'Wits Crucible Centre for Entrepreneurship, based at 47 Main Street in Johannesburg’s CBD, turns university research into market-ready ventures and trains technology-enabled entrepreneurs. NOVATEK’s founder completed its Entrepreneurship Capability Development Programme and is in its Incubation Residency.',
     href: 'https://witscrucible.org/',
     icon: GraduationCap,
     logo: '/logos/wits-crucible.png',
   },
+  {
+    slug: 'neo4j',
+    name: 'Neo4j Startup Program',
+    category: 'Technology program',
+    summary: 'Member of the Neo4j Startup Program for companies building on graph databases.',
+    description:
+      'NOVATEK is a member of the Neo4j Startup Program, which gives startups building on Neo4j access to Neo4j Enterprise. Our platform holds each operation as a knowledge graph, so the programme supports the core of what we build.',
+    href: 'https://neo4j.com/neo-startup-program/',
+    icon: Network,
+  },
+  {
+    slug: 'unitar-empower-africa',
+    name: 'UNITAR Empower Africa',
+    category: 'Programme participation',
+    summary: 'Participant in UNITAR’s Empower Africa programme, Phase III (Tokyo, February 2027).',
+    description:
+      'NOVATEK’s founder takes part in the Empower Africa programme of the United Nations Institute for Training and Research (UNITAR), run with the support of the Government and people of Japan to build skills and partnerships between Africa and Japan. Phase III takes place in Tokyo in February 2027.',
+    href: 'https://unitar.org/about/news-stories/news/unitar-and-japan-launch-ticad9-programme-african-youth-and-women',
+    icon: Globe,
+  },
 ]
 
+
+// The founder's manifesto, from his draft of 20 Dec 2026 ("Hybrid Intelligence:
+// NOVATEK manifesto"), added at his request on 28 Dec 2026. The section
+// "Kaizen for the age of AI" was added the same day at his request, after the
+// Asian Productivity Organization's idea of digital kaizen. Edit it only from
+// his own changes.
+export const manifesto = {
+  title: 'Hybrid Intelligence',
+  opening:
+    'Each industrial era has been defined by a machine: steam, electricity, the computer, the connected sensor. The next one should be defined by people and machines thinking together. We call it Hybrid Intelligence.',
+  sections: [
+    {
+      heading: 'AI reads the records, people know the plant',
+      paragraphs: [
+        'AI can read every manual, drawing, PDF and data log a plant has ever produced. It will still never know the plant the way its people do: which pump runs hot in summer and why, which drawing no longer matches what was built, what was tried the last time this fault came up. That context lives with your most experienced artisans and engineers, and it is rarely written down. When those people retire or move on, it leaves with them.',
+        'AI without that context can be confident and wrong, and in a water treatment works or a power station, a confident wrong answer is a safety risk. So the work that matters most is capturing what senior artisans know while they are still here to share it, and keeping it beside the plant’s records. Industry does not need AI that replaces judgment. It needs AI that learns from the people who have it.',
+        'A digital twin shows the state of the plant. A knowledge twin keeps what its people know about it.',
+      ],
+    },
+    {
+      heading: 'People lead, machines remember',
+      paragraphs: [
+        'Hybrid Intelligence means people decide what is true, and machines keep it, connect it and make it easy to find. Every record should have a person who confirmed it and a source it came from. When the machine is unsure, it should say so.',
+      ],
+    },
+    {
+      heading: 'Sharper together',
+      paragraphs: [
+        'Hybrid Intelligence is not a person checking a machine’s work, or a machine following a person’s orders. It is what happens when the two think together. An engineer asks a question, the AI brings back what the plant’s records and past colleagues knew, and the engineer sees further than either could alone. Each answer the engineer confirms makes the next one better, so the person grows sharper and so does the system.',
+        'The goal is that a technician in their first year works with the knowledge of the whole plant behind them, and an expert spends their time on judgment instead of searching.',
+      ],
+    },
+    {
+      heading: 'Kaizen for the age of AI',
+      paragraphs: [
+        'In Japan, kaizen means continuous improvement led by the people who do the work. Digital kaizen adds sensors, data and AI to that practice, without replacing the people in it. We hold to the same idea.',
+        'Automation and human thinking make each other stronger. Automation takes the repetitive work and measures everything, so people can see what is really happening on the plant. People bring the judgment and turn what they see into a better way of working. Each improvement they confirm is kept, so the next shift starts from a higher point.',
+        'That is the synergy at the heart of Hybrid Intelligence: machines that measure and remember, people who think and decide, and a plant that gets a little better every day.',
+      ],
+    },
+    {
+      heading: 'Agents carry the load, people carry the judgment',
+      paragraphs: [
+        'Much of an artisan’s day goes to work that is not the craft: taking readings, filling in job cards, finding old records and writing reports. AI agents should do that work. They gather what is needed before the job, record what happened after it, and turn it into knowledge the next person can use.',
+        'The craft stays with people. No agent strips a pump, hears a bearing going or decides whether a plant is safe to restart. When agents take the legwork, artisans get their time back for the work only they can do.',
+      ],
+    },
+  ],
+  beliefsHeading: 'What we believe',
+  beliefs: [
+    'Knowledge belongs to the plant and the people who built it, not to a software vendor.',
+    'Every answer must show where it came from.',
+    'An engineer confirms a record before it becomes the record.',
+    'Data stays under the law of the country it came from. In South Africa, that means POPIA and local hosting.',
+    'Technology should create skilled work, not remove it. A new technician should learn in months what used to take years.',
+    'Industrial AI must earn trust on site before it asks for trust in the boardroom.',
+  ],
+  closing: [
+    {
+      heading: 'Why we start in South Africa',
+      paragraphs: [
+        'Much of South Africa’s water, power and mining infrastructure depends on skilled people whose knowledge has never been written down, and on a new generation that needs a faster way to learn it. We build here because the problem is real here, and a solution that works here can work in any plant that faces the same problem.',
+      ],
+    },
+    {
+      heading: 'What we are building',
+      paragraphs: [
+        'NOVACORE is our first answer. It captures what operators and engineers know about their site, links it to the plant’s own records, and has an engineer confirm each entry. It is in development, and we will show it working before we claim that it works.',
+      ],
+    },
+    {
+      heading: 'The era ahead',
+      paragraphs: [
+        'The next industrial era will not be won by whoever has the most data or the biggest model. It will be won by whoever helps their people think better with AI, and keeps what those people know. That is Hybrid Intelligence.',
+      ],
+    },
+  ],
+  signature: { name: 'Matthew Koeberg', role: 'Founder and Chief Executive Officer, NOVATEK' },
+} as const

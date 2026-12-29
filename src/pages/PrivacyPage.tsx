@@ -1,5 +1,7 @@
+import { Link } from 'react-router-dom'
 import { CompanyDetails, LegalPage, LegalSection } from '@/components/LegalPage'
 import { Seo } from '@/components/Seo'
+import { company } from '@/data/site'
 
 // Section 04 is a factual claim about the build. Recheck it if forms, cookies,
 // analytics or third-party scripts change. The contact form and its Turnstile
@@ -17,12 +19,10 @@ export function PrivacyPage() {
         intro="This site has one query form, and no accounts, no cookies of its own and no analytics. We receive personal information in two ways: when you contact us, by the form or by email, and through the technical logs our hosting provider keeps. This policy explains both, as the Protection of Personal Information Act 4 of 2013 (POPIA) requires."
       >
         <LegalSection num="01" title="Who is responsible">
-          <p>NOVATEK LLC is the responsible party for the personal information described here.</p>
+          <p>{company.legalName} is the responsible party for the personal information described here.</p>
           <CompanyDetails>
             <dt className="font-medium text-navy-500">Information Officer</dt>
-            <dd>
-              Matthew Koeberg
-            </dd>
+            <dd>{company.informationOfficer}</dd>
             <dt className="font-medium text-navy-500">Information Officer email</dt>
             <dd>
               <a href="mailto:matthew@novatekllc.co.za">matthew@novatekllc.co.za</a>
@@ -166,9 +166,8 @@ export function PrivacyPage() {
             <li>complain to the Information Regulator.</li>
           </ul>
           <p>
-            To use these rights, contact the Information Officer named above. Our manual under the
-            Promotion of Access to Information Act is being prepared. Until it is published, send any
-            request under that Act to the Information Officer named above.
+            To use these rights, contact the Information Officer named above. Our{' '}
+            <Link to="/paia">PAIA manual</Link> explains how to request records.
           </p>
           <p>
             You can reach the Information Regulator at{' '}

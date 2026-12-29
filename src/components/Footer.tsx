@@ -75,6 +75,14 @@ export function Footer() {
                   NOVACORE, the platform
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/manifesto"
+                  className="text-white/80 hover:text-cobalt-400 transition-colors"
+                >
+                  Our manifesto
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -103,7 +111,8 @@ export function Footer() {
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col-reverse gap-4 md:flex-row md:items-center md:justify-between text-xs text-white/50 font-mono uppercase tracking-[0.14em]">
           <div className="flex flex-col gap-3">
             <span>
-              © {year} {company.legalName}. Reg. No. {company.registrationNumber}. All rights reserved.
+              © {year} {company.legalName}, a private company registered in South Africa. Reg. No.{' '}
+              {company.registrationNumber}. All rights reserved.
             </span>
             <div className="flex flex-wrap gap-5 text-white/70">
               <Link to="/terms" className="hover:text-cobalt-400 transition-colors">
@@ -111,6 +120,9 @@ export function Footer() {
               </Link>
               <Link to="/privacy" className="hover:text-cobalt-400 transition-colors">
                 Privacy Policy
+              </Link>
+              <Link to="/paia" className="hover:text-cobalt-400 transition-colors">
+                PAIA Manual
               </Link>
             </div>
           </div>
@@ -125,7 +137,7 @@ export function Footer() {
             </span>
             <span className="inline-flex items-center gap-2">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-cobalt-400" />
-              Data stored in South Africa
+              Data stored in-country
             </span>
           </div>
         </div>

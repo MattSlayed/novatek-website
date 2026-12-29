@@ -19,7 +19,7 @@ export function ContractAnalyst() {
       <Container size="wide">
         <SectionHeader
           eyebrow={eyebrowFor('contract-analyst')}
-          title="The thing that pays for it today."
+          title="Our first product."
           italic={`${contractAnalyst.name}.`}
           description={contractAnalyst.lede}
         />

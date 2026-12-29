@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { MapPin, ArrowUpRight } from 'lucide-react'
+import { MapPin, ArrowUpRight, Building2 } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { company, eyebrowFor } from '@/data/site'
@@ -35,8 +35,9 @@ export function Contact() {
               variants={fadeUp}
               className="text-body-lg text-charcoal/85 max-w-xl leading-relaxed"
             >
-              Tell us what you're trying to make decidable. We'll come back with what we can
-              defensibly commit to - and what we can't.
+              Write to Matthew Koeberg, Founder &amp; Chief Executive Officer. Tell us what you need
+              to decide, and we'll tell you what we can commit to, and what we can't. We reply
+              within one working day.
             </motion.p>
           </div>
 
@@ -72,6 +73,21 @@ export function Contact() {
                       Based in
                     </dt>
                     <dd className="text-charcoal">Johannesburg, {company.region}</dd>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-cobalt-50 text-cobalt-600">
+                    <Building2 className="h-4 w-4" strokeWidth={1.7} />
+                  </span>
+                  <div className="flex flex-col gap-0.5">
+                    <dt className="text-micro font-mono uppercase tracking-[0.14em] text-charcoal/60">
+                      Company
+                    </dt>
+                    <dd className="text-charcoal">
+                      {company.legalName}, a private company registered in South Africa. Reg. No.{' '}
+                      {company.registrationNumber}.
+                    </dd>
                   </div>
                 </div>
               </dl>

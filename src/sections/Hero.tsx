@@ -8,10 +8,9 @@ import { heroStats } from '@/data/site'
 import { ease, wordReveal } from '@/lib/motion'
 import { PlatformOrbit } from './visuals/PlatformOrbit'
 
-// Hero line, from the Vision statement in Business Plan v3.1 section 2: an
-// industrial sector "where decades of engineering expertise is amplified by
-// intelligent automation". Human first, machine second - that ordering is the
-// positioning, not a stylistic choice.
+// Hero line, from the Vision statement in Business Plan v3.1 section 2, kept at
+// the founder's request (28 Dec 2026). The sub-line opens his manifesto, which
+// names the era: Hybrid Intelligence. Human first, machine second.
 //
 // Chunks are staggered word-by-word by wordReveal. Everything from
 // ACCENT_FROM onward renders as the cobalt tail.
@@ -25,7 +24,7 @@ const headline = ['The', 'next', 'industrial', 'era.', 'Human-led.', 'AI-amplifi
 // colour, which is loud enough to catch immediately.
 const ACCENT_FROM = headline.findIndex((w) => w.startsWith('Human-led'))
 const sub =
-  'AI, operations intelligence and reliability engineering for the industries that keep countries running - power, mining, heavy engineering and water. Decades of plant expertise, amplified rather than replaced.'
+  'Each industrial era has been defined by a machine. The next one should be defined by people and machines thinking together: Hybrid Intelligence. NOVACORE keeps what a plant’s technicians know beside its records, so new staff can question it and an engineer confirms every entry.'
 
 export function Hero() {
   return (
@@ -99,10 +98,14 @@ export function Hero() {
               className="flex flex-wrap items-center gap-3"
             >
               <LinkButton href="#cases" size="lg" withArrow>
-                See proven outcomes
+                See examples
               </LinkButton>
               <LinkButton href="/platform" variant="ghost" size="lg">
                 Meet NOVACORE
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </LinkButton>
+              <LinkButton href="/manifesto" variant="ghost" size="lg">
+                Read our manifesto
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
             </motion.div>
